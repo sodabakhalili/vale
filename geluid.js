@@ -5,7 +5,8 @@ const Geluid = (() => {
   function maak() {
     if (ac) { if (ac.state === 'suspended') ac.resume(); return true; }
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return false;
-    ac = new A(); uit = ac.createDynamicsCompressor(); uit.connect(ac.destination);
+    ac = new A(); ac.onstatechange = () => { if (ac.state !== 'running' && !document.hidden && spoor) ac.resume().catch(() => {}); };
+    uit = ac.createDynamicsCompressor(); uit.connect(ac.destination);
     muz = ac.createGain(); muz.gain.value = 0; muz.connect(uit);
     bus = ac.createBiquadFilter(); bus.type = 'lowpass'; bus.frequency.value = 11000;
     /* Telefoonspeakers laten de bas vallen: midden en hoog krijgen daarom extra kracht. */
@@ -61,7 +62,7 @@ const Geluid = (() => {
       tel++; volgend += stap;
     }
   }
-  const zet = () => { if (ac) muz.gain.setTargetAtTime(spoor && stil !== 'stil' ? (stil ? 0.09 : 0.43) * S.inst.vol / 100 : 0, ac.currentTime, 0.12); };
+  const zet = () => { if (ac) muz.gain.setTargetAtTime(spoor && stil !== 'stil' ? (stil ? 0.17 : 0.43) * S.inst.vol / 100 : 0, ac.currentTime, 0.12); };
   function muziek(naam) { if (naam && !SPOREN[naam]) naam = S.inst.spoor = 'fiesta'; if (naam && !maak()) return; if (naam !== spoor) tel = 0; spoor = naam; clearInterval(klok); if (naam) { plan(); klok = setInterval(plan, 120); } zet(); }
   const demp = (aan) => { stil = aan; zet(); };
   document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else ac.resume(); });
@@ -111,5 +112,5 @@ const Geluid = (() => {
     r.onstop = () => { st.getTracks().forEach((t) => t.stop()); const url = URL.createObjectURL(new Blob(stuk, { type: r.mimeType })), a = new Audio(url); melding('Zo klonk jij', 'speel'); const eind = () => { URL.revokeObjectURL(url); demp(false); melding('', 'klaar'); }; a.onended = eind; a.onerror = eind; a.play().catch(eind); };
     r.start(); melding('Ik luister', 'op'); setTimeout(() => r.state !== 'inactive' && r.stop(), ms);
   }
-  return { muziek, demp, zet, sfx, zeg, zwijg, spaans, kanPraten, heeft, pakket, vooraf, neemOp, SPOREN, wek: maak, get spoor() { return spoor; }, get ctx() { return ac; } };
+  return { muziek, demp, zet, sfx, zeg, zwijg, spaans, kanPraten, heeft, pakket, vooraf, neemOp, SPOREN, wek: maak, get spoor() { return spoor; }, get speelt() { return !!spoor && !!ac && ac.state === 'running'; }, get ctx() { return ac; } };
 })();

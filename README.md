@@ -11,6 +11,10 @@ Web-app om Spaans te leren zoals het in Spanje wordt gesproken, van A1 naar B1. 
 De woordkeuze en de indeling in niveaus zijn een eigen selectie, geen officiële lijst van het Instituto Cervantes.
 Herhalen gebeurt na 1, 3, 7, 16, 35, 70 en 140 dagen. De keuze voor gespreid ophalen volgt [Latimier e.a.](https://link.springer.com/10.1007/s10648-020-09572-8).
 
+## Muziek
+
+De muziek start bij het openen. Staat de browser dat niet toe, dan verschijnt een startscherm en is de knop daarop de eerste tik. Tijdens de stem speelt ze zachter door.
+
 ## Stem en licenties
 
 De opnames zijn van [arh](https://tatoeba.org/en/user/profile/arh) via [Tatoeba](https://tatoeba.org), licentie [CC BY-NC-ND 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/deed.nl): met naamsvermelding, niet commercieel en onbewerkt. De app mag dus geen geld gaan kosten zolang deze opnames erin zitten.
