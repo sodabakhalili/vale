@@ -2,413 +2,413 @@
 window.WIJKEN = [];
 WIJKEN.push({ naam: 'El Portal', nl: 'De voordeur', niveau: 'A1', over: 'Groeten, jezelf voorstellen, de basis', w: `
 hola|hallo|*Hola*, ¿qué tal?|Hallo, hoe gaat het?
-¿qué tal?|hoe gaat het?|Hola, Marta, *¿qué tal?*|Hoi Marta, hoe gaat het?|Werkt altijd en bij iedereen. Een lang antwoord verwacht niemand.
+¿qué tal?|hoe gaat het?|¿*Qué tal* te va?|Hoe gaat het met je?|Werkt altijd en bij iedereen. Een lang antwoord verwacht niemand.
 buenas|hoi (tegen iedereen, op elk moment)|*Buenas*, ¿hay alguien?|Hoi, is er iemand?|Kort voor buenos días en buenas tardes. Je hoort het in elke winkel.
 adiós|dag, tot ziens|*Adiós*, hasta mañana.|Dag, tot morgen.
-hasta luego|tot straks|Me voy, *hasta luego*.|Ik ga, tot straks.|Spanjaarden zeggen dit ook tegen mensen die ze nooit meer zien.
-gracias|bedankt|Muchas *gracias* por todo.|Heel erg bedankt voor alles.
+hasta luego|tot straks|¡*Hasta luego*, gente!|Tot later, mensen!|Spanjaarden zeggen dit ook tegen mensen die ze nooit meer zien.
+gracias|bedankt|*Gracias* por vuestra ayuda.|Bedankt voor jullie hulp.
 de nada|graag gedaan|—Gracias. —*De nada*.|—Bedankt. —Graag gedaan.
 por favor|alsjeblieft (als je iets vraagt)|Un café, *por favor*.|Een koffie, alsjeblieft.|Spanjaarden zeggen dit minder vaak dan wij. De toon doet het werk.
-perdona|sorry, pardon (tegen één persoon)|*Perdona*, ¿dónde está el baño?|Sorry, waar is de wc?
-vale|oké|*Vale*, nos vemos a las ocho.|Oké, we zien elkaar om acht uur.|Het meest Spaanse woord van Spanje. Vaak twee keer: vale, vale.
-sí|ja|*Sí*, claro que quiero.|Ja, natuurlijk wil ik.
-claro|natuurlijk|*Claro*, pasa, pasa.|Natuurlijk, kom binnen, kom binnen.
+perdona|sorry, pardon (tegen één persoon)|*Perdona*, ¿cómo te llamas?|Sorry, hoe heet je?
+vale|oké|*Vale*, espera afuera.|Oké, wacht buiten.|Het meest Spaanse woord van Spanje. Vaak twee keer: vale, vale.
+sí|ja|*Sí*, él ya lo ha escrito.|Ja, hij heeft het al geschreven.
+claro|natuurlijk|*Claro* que te amo.|Natuurlijk hou ik van je.
 no sé|ik weet het niet|*No sé* cómo se llama.|Ik weet niet hoe hij heet.
-no entiendo|ik begrijp het niet|Lo siento, *no entiendo* la pregunta.|Het spijt me, ik begrijp de vraag niet.
+no entiendo|ik begrijp het niet|*No entiendo* vuestra pregunta.|Ik begrijp jullie vraag niet.
 despacio|langzaam|¿Puedes hablar más *despacio*?|Kun je langzamer praten?|Je redmiddel voor de eerste maanden.
-otra vez|nog een keer|¿Lo puedes decir *otra vez*?|Kun je het nog een keer zeggen?
-ser|zijn (wie of wat je bent)|*Soy* de los Países Bajos.|Ik kom uit Nederland.
-estar|zijn (waar of hoe je bent)|*Estoy* en casa y estoy cansada.|Ik ben thuis en ik ben moe.
+otra vez|nog een keer|¿Tengo que hacerlo *otra vez*?|Moet ik het opnieuw doen?
+ser|zijn (wie of wat je bent)|Cuando crezca, quiero *ser* un rey.|Als ik later groot ben, wil ik koning worden.
+estar|zijn (waar of hoe je bent)|El trabajo debe *estar* listo mañana.|Morgen moet het werk af zijn.
 tener|hebben|*Tengo* dos hermanos.|Ik heb twee broers.
 llamarse|heten|¿Cómo *te llamas*?|Hoe heet je?
-vivir|wonen, leven|*Vivo* en un barrio tranquilo.|Ik woon in een rustige buurt.
+vivir|wonen, leven|¿Queréis *vivir* en Alemania?|Willen jullie in Duitsland wonen?
 hablar|praten|*Hablo* un poco de español.|Ik spreek een beetje Spaans.
-querer|willen, houden van|*Quiero* aprender español.|Ik wil Spaans leren.|Te quiero = ik hou van je.
-ir|gaan|*Voy* al centro.|Ik ga naar het centrum.
-hacer|doen, maken|¿Qué *haces* hoy?|Wat doe je vandaag?
-poder|kunnen, mogen|¿*Puedo* pasar?|Mag ik binnenkomen?
-saber|weten|¿*Sabes* dónde está Ana?|Weet je waar Ana is?
-decir|zeggen|¿Cómo se *dice* esto en español?|Hoe zeg je dit in het Spaans?
+querer|willen, houden van|¿Estás seguro de *querer* ir?|Weet je zeker dat je wilt gaan?|Te quiero = ik hou van je.
+ir|gaan|Él está deseando *ir* contigo.|Hij zou dolgraag met u meegaan.
+hacer|doen, maken|No tengáis miedo de *hacer* preguntas.|Wees niet bang om vragen te stellen.
+poder|kunnen, mogen|Lamento no *poder* ayudarte.|Het spijt me dat ik je niet kan helpen.
+saber|weten|Quiero *saber* más sobre vuestro país.|Ik wil meer over jullie land weten.
+decir|zeggen|No entiendo lo que quieres *decir*.|Ik begrijp niet wat je wilt zeggen.
 ver|zien|No *veo* nada.|Ik zie niets.
-gustar|leuk vinden, bevallen|Me *gusta* mucho este sitio.|Ik vind deze plek erg leuk.
+gustar|leuk vinden, bevallen|Esto no le va a *gustar*.|Dit gaat hij niet leuk vinden.
 el amigo;la amiga|de vriend|Es un *amigo* del trabajo.|Hij is een vriend van het werk.
-la familia|de familie, het gezin|Mi *familia* vive lejos.|Mijn familie woont ver weg.
+la familia|de familie, het gezin|*La familia* es importante.|Familie is belangrijk.
 la madre|de moeder|Mi *madre* cocina muy bien.|Mijn moeder kookt heel goed.
-el padre|de vader|Su *padre* es de Sevilla.|Zijn vader komt uit Sevilla.|Mis padres = mijn ouders.
-el hermano|de broer|Mi *hermano* es mayor que yo.|Mijn broer is ouder dan ik.|Mis hermanos kan ook broers en zussen zijn.
-el hijo|de zoon|Su *hijo* tiene tres años.|Hun zoon is drie jaar.
-la gente|de mensen|Aquí la *gente* es muy maja.|De mensen zijn hier heel aardig.|Enkelvoud in het Spaans: la gente es.
+el padre|de vader|*El padre* es sastre.|De vader is kleermaker.|Mis padres = mijn ouders.
+el hermano|de broer|Es el de mi *hermano*.|Die is van mijn broer.|Mis hermanos kan ook broers en zussen zijn.
+el hijo|de zoon|Él tiene otro *hijo*.|Hij heeft nog een zoon.
+la gente|de mensen|Hablando se entiende *la gente*.|Door te praten begrijpen mensen elkaar.|Enkelvoud in het Spaans: la gente es.
 la casa|het huis|Estoy en *casa*.|Ik ben thuis.
-la calle|de straat|Vivo en una *calle* pequeña.|Ik woon in een kleine straat.
-el trabajo|het werk|Voy al *trabajo* en bici.|Ik ga op de fiets naar mijn werk.
+la calle|de straat|Lo vi cruzando *la calle*.|Ik zag hem de straat oversteken.
+el trabajo|het werk|*El trabajo* debe estar listo mañana.|Morgen moet het werk af zijn.
 el día|de dag|¡Que tengas un buen *día*!|Nog een fijne dag!|Eindigt op a en is toch mannelijk.
-la noche|de avond, de nacht|Esta *noche* salimos.|Vanavond gaan we uit.
-la mañana|de ochtend|Trabajo por la *mañana*.|Ik werk 's ochtends.
-la tarde|de middag|Por la *tarde* estoy libre.|'s Middags ben ik vrij.|Duurt in Spanje tot een uur of acht 's avonds.
+la noche|de avond, de nacht|Ella lloró toda *la noche*.|Ze huilde de hele nacht.
+la mañana|de ochtend|Es por *la mañana*.|Het is ochtend.
+la tarde|de middag|Son las dos de *la tarde*.|Het is twee uur 's middags.|Duurt in Spanje tot een uur of acht 's avonds.
 hoy|vandaag|*Hoy* hace calor.|Vandaag is het warm.
-mañana|morgen|*Mañana* no trabajo.|Morgen werk ik niet.
-ayer|gisteren|*Ayer* fue mi cumpleaños.|Gisteren was ik jarig.
-ahora|nu|*Ahora* no puedo.|Nu kan ik niet.|Ahora vengo betekent: ik kom zo. Dat kan even duren.
-siempre|altijd|*Siempre* llega tarde.|Hij komt altijd te laat.
-nunca|nooit|*Nunca* como carne.|Ik eet nooit vlees.
+mañana|morgen|El trabajo debe estar listo *mañana*.|Morgen moet het werk af zijn.
+ayer|gisteren|*Ayer* jugamos al béisbol.|We hebben gisteren gehonkbald.
+ahora|nu|La puerta está abierta *ahora*.|De deur is nu open.|Ahora vengo betekent: ik kom zo. Dat kan even duren.
+siempre|altijd|Ella *siempre* habla en inglés.|Ze spreekt altijd Engels.
+nunca|nooit|*Nunca* me contáis nada.|Jullie vertellen me nooit iets.
 también|ook|Yo *también* voy.|Ik ga ook.
 tampoco|ook niet|Yo *tampoco* lo sé.|Ik weet het ook niet.
-muy|heel, erg|El piso es *muy* pequeño.|Het appartement is heel klein.
-mucho|veel|Tengo *mucho* sueño.|Ik heb veel slaap.
-poco|weinig|Duermo *poco*.|Ik slaap weinig.
-bien|goed (hoe iets gaat)|Estoy *bien*, gracias.|Het gaat goed met me, dank je.
-mal|slecht (hoe iets gaat)|He dormido *mal*.|Ik heb slecht geslapen.
-bueno|goed, lekker (hoe iets is)|Este pan está muy *bueno*.|Dit brood is heel lekker.|Aan het begin van een zin betekent het: nou.
-grande|groot|Es una ciudad *grande*.|Het is een grote stad.
-pequeño|klein|Mi coche es *pequeño*.|Mijn auto is klein.
-nuevo|nieuw|¿Es *nuevo* tu móvil?|Is je mobiel nieuw?
-bonito|mooi|Qué sitio tan *bonito*.|Wat een mooie plek.
+muy|heel, erg|No regreséis a casa *muy* tarde.|Kom niet te laat thuis.
+mucho|veel|Hoy hace *mucho* calor.|Het is erg warm vandaag.
+poco|weinig|¿Te importa esperar un *poco*?|Vind je het erg om even te wachten?
+bien|goed (hoe iets gaat)|Pero sé cocinar *bien*.|Maar ik kan goed koken.
+mal|slecht (hoe iets gaat)|Ella se siente *mal* hoy.|Ze voelt zich slecht vandaag.
+bueno|goed, lekker (hoe iets is)|Correr es *bueno* para la salud.|Hardlopen is goed voor de gezondheid.|Aan het begin van een zin betekent het: nou.
+grande|groot|Tokio es una ciudad muy *grande*.|Tokio is een heel grote stad.
+pequeño|klein|El libro es *pequeño*.|Het boek is klein.
+nuevo|nieuw|Él quiere un coche *nuevo*.|Hij wil een nieuwe auto.
+bonito|mooi|Tu vestido es muy *bonito*.|Je jurk is heel mooi.
 fácil|makkelijk|No es tan *fácil*.|Het is niet zo makkelijk.
-difícil|moeilijk|El subjuntivo no es tan *difícil*.|De subjuntivo is niet zo moeilijk.|Jij gaat dit over een paar maanden beamen.
+difícil|moeilijk|Es *difícil* hablar con él.|Het is moeilijk om met hem te praten.|Jij gaat dit over een paar maanden beamen.
 cansado|moe|Estoy muy *cansado*.|Ik ben heel moe.|Zeg je cansada als je een vrouw bent.
-contento|blij|Está *contento* con su trabajo.|Hij is blij met zijn werk.
-aquí|hier|*Aquí* se está muy bien.|Hier is het heerlijk.
-allí|daar|La parada está *allí*.|De halte is daar.
+contento|blij|Estoy *contento* de verte.|Ik ben blij je te zien.
+aquí|hier|No puedes aparcar tu coche *aquí*.|Je kunt je auto hier niet parkeren.
+allí|daar|Alquilemos una bicicleta *allí*.|Laten we daar een fiets huren.
 dónde|waar|¿*Dónde* quedamos?|Waar spreken we af?
-cuándo|wanneer|¿*Cuándo* vienes?|Wanneer kom je?
+cuándo|wanneer|No sé *cuándo* vendrá él.|Ik weet niet wanneer hij komt.
 quién|wie|¿*Quién* es esa chica?|Wie is dat meisje?
-por qué|waarom|¿*Por qué* no vienes?|Waarom kom je niet?|Porque, aan elkaar, betekent omdat.
-porque|omdat|No voy *porque* estoy cansada.|Ik ga niet, omdat ik moe ben.
-pero|maar|Quiero ir, *pero* no puedo.|Ik wil gaan, maar ik kan niet.
-con|met|Voy *con* mi hermana.|Ik ga met mijn zus.|Met mij = conmigo, met jou = contigo.
-sin|zonder|No puedo vivir *sin* café.|Ik kan niet zonder koffie leven.
-algo|iets|¿Quieres *algo*?|Wil je iets?
+por qué|waarom|¿*Por qué* estáis tan cansados hoy?|Waarom zijn jullie zo moe vandaag?|Porque, aan elkaar, betekent omdat.
+porque|omdat|Lo hago *porque* quiero.|Ik doe het omdat ik het wil.
+pero|maar|*Pero* sé cocinar bien.|Maar ik kan goed koken.
+con|met|Yo vivo *con* mis padres.|Ik woon bij mijn ouders.|Met mij = conmigo, met jou = contigo.
+sin|zonder|Le gusta el café *sin* azúcar.|Hij houdt van koffie zonder suiker.
+algo|iets|Tengo *algo* para vosotros.|Ik heb iets voor jullie.
 nada|niets|No pasa *nada*.|Er is niets aan de hand.|Na no: no quiero nada. Dubbel ontkennen is hier juist goed.
 alguien|iemand|¿Hay *alguien* en casa?|Is er iemand thuis?
-nadie|niemand|No hay *nadie* en la calle.|Er is niemand op straat.
-encantado|aangenaam (kennismaken)|*Encantado*, soy Pablo.|Aangenaam, ik ben Pablo.|Een vrouw zegt encantada.
+nadie|niemand|No se lo digáis a *nadie*.|Vertel het aan niemand.
+encantado|aangenaam (kennismaken)|*Encantado* de conoceros.|Aangenaam kennis met jullie te maken.|Een vrouw zegt encantada.
 ` });
 WIJKEN.push({ naam: 'El Bar', nl: 'De bar', niveau: 'A1', over: 'Bestellen, eten, drinken, betalen', w: `
-el bar|de bar, het café|Quedamos en el *bar* de siempre.|We spreken af in de vaste bar.|Ook om acht uur 's ochtends, voor koffie en toast.
-el camarero|de ober|El *camarero* es muy simpático.|De ober is heel aardig.
-pedir|bestellen, vragen om|¿Ya sabéis qué vais a *pedir*?|Weten jullie al wat jullie gaan bestellen?
-tomar|nemen, drinken|¿Qué vas a *tomar*?|Wat neem jij?|Voor eten en drinken in een bar gebruik je bijna altijd tomar.
-comer|eten, lunchen|En España se *come* a las dos.|In Spanje luncht men om twee uur.
-beber|drinken|¿Qué quieres *beber*?|Wat wil je drinken?
-cenar|'s avonds eten|Hoy *cenamos* a las diez.|Vandaag eten we om tien uur 's avonds.
-desayunar|ontbijten|*Desayuno* en el bar.|Ik ontbijt in de bar.
-la cuenta|de rekening|¿Nos traes la *cuenta*, por favor?|Breng je ons de rekening, alsjeblieft?
-pagar|betalen|¿Puedo *pagar* con tarjeta?|Kan ik met de kaart betalen?
-la tarjeta|de kaart, de pinpas|¿Aceptáis *tarjeta*?|Accepteren jullie een pinpas?
-en efectivo|contant|Solo se puede pagar *en efectivo*.|Je kunt alleen contant betalen.
+el bar|de bar, het café|*El bar* está cerrado.|De bar is dicht.|Ook om acht uur 's ochtends, voor koffie en toast.
+el camarero|de ober|Él es un *camarero*, y también un actor.|Hij is ober en ook acteur.
+pedir|bestellen, vragen om|Decidí *pedir* ayuda a mi amigo.|Ik besloot mijn vriend om hulp te vragen.
+tomar|nemen, drinken|Me gustaría *tomar* algo.|Ik zou graag iets drinken.|Voor eten en drinken in een bar gebruik je bijna altijd tomar.
+comer|eten, lunchen|Debéis *comer* más fibra.|Jullie moeten meer vezels eten.
+beber|drinken|¿Te gustaría *beber* algo?|Wil je wat drinken?
+cenar|'s avonds eten|Mi jefe me invitó a *cenar*.|Mijn baas nodigde me uit om te komen eten.
+desayunar|ontbijten|¿Qué tomas para *desayunar*?|Wat neem je als ontbijt?
+la cuenta|de rekening|¡*La cuenta*, por favor!|De rekening, alstublieft.
+pagar|betalen|Tienes que *pagar* por adelantado.|Je moet vooraf betalen.
+la tarjeta|de kaart, de pinpas|¿Tienes una *tarjeta* de crédito?|Heb je een creditcard?
+en efectivo|contant|Pagué esas compras *en efectivo*.|Ik heb die aankopen contant betaald.
 la carta|de menukaart|¿Me dejas la *carta*?|Mag ik de menukaart?
 el menú del día|het dagmenu|¿Tenéis *menú del día*?|Hebben jullie een dagmenu?|Voorgerecht, hoofdgerecht, toetje, brood en drinken voor één prijs.
-la mesa|de tafel|Una *mesa* para dos, por favor.|Een tafel voor twee, alsjeblieft.
-la terraza|het terras|¿Podemos sentarnos en la *terraza*?|Mogen we op het terras zitten?
-dentro|binnen|¿*Dentro* o en la terraza?|Binnen of op het terras?
-fuera|buiten|Hace buen tiempo, comemos *fuera*.|Het is mooi weer, we eten buiten.
+la mesa|de tafel|Había un gato sobre *la mesa*.|Er zat een kat op de tafel.
+la terraza|het terras|Hace fresco en *la terraza*.|Het is fris op het terras.
+dentro|binnen|Sé que lo metí ahí *dentro*.|Ik weet dat ik het erin heb gedaan.
+fuera|buiten|Los niños deberían jugar *fuera*.|De kinderen zouden buiten moeten spelen.
 la barra|de bar, de toog|En la *barra* es más barato.|Aan de bar is het goedkoper.
 la caña|het tapbiertje|Ponme una *caña*, por favor.|Doe mij een biertje, alsjeblieft.|Klein glas, ijskoud. Een groter glas heet per streek anders.
-la cerveza|het bier|Una *cerveza* sin alcohol.|Een alcoholvrij bier.
-el vino tinto|de rode wijn|Una copa de *vino tinto*.|Een glas rode wijn.|Tinto, nooit rojo.
-el vino blanco|de witte wijn|Prefiero el *vino blanco*.|Ik drink liever witte wijn.
-el tinto de verano|de rode wijn met frisdrank|Dos *tintos de verano* con hielo.|Twee tinto de verano met ijs.|Dit drinken Spanjaarden waar toeristen sangría bestellen.
-el agua|het water|Una botella de *agua*, por favor.|Een fles water, alsjeblieft.|El agua, maar toch vrouwelijk: el agua fría.
-el café con leche|de koffie met melk|Un *café con leche*, por favor.|Een koffie met melk, alsjeblieft.
+la cerveza|het bier|Estoy bebiendo una *cerveza*.|Ik ben een biertje aan het drinken.
+el vino tinto|de rode wijn|¿Quieres vino blanco o *vino tinto*?|Wil je witte of rode wijn?|Tinto, nooit rojo.
+el vino blanco|de witte wijn|Prefiero *el vino blanco* al vino tinto.|Ik heb liever witte wijn dan rode.
+el tinto de verano|de rode wijn met frisdrank|*El tinto de verano* se parece al calimocho.|Tinto de verano lijkt op calimocho.|Dit drinken Spanjaarden waar toeristen sangría bestellen.
+el agua|het water|¿Cómo es *el agua* aquí?|Hoe is het water hier?|El agua, maar toch vrouwelijk: el agua fría.
+el café con leche|de koffie met melk|Prefiero *el café con leche*.|Ik heb liever koffie met melk.
 el cortado|de espresso met een beetje melk|¿Me pones un *cortado*?|Doe je mij een cortado?
-la leche|de melk|¿Con *leche* fría o caliente?|Met koude of warme melk?|Ser la leche = ongelooflijk zijn, goed of slecht.
-el azúcar|de suiker|Sin *azúcar*, gracias.|Zonder suiker, bedankt.
-el zumo|het sap|Un *zumo* de naranja natural.|Een vers sinaasappelsap.|In Latijns-Amerika: jugo. In Spanje: zumo.
-el hielo|het ijs (blokjes)|Un café con *hielo*.|Een koffie met ijs.
-el vaso|het glas|¿Me das un *vaso* de agua?|Geef je me een glas water?
-la copa|het glas (op voet), de borrel|¿Nos tomamos una *copa*?|Zullen we iets drinken?
-la botella|de fles|Compartimos una *botella*.|We delen een fles.
+la leche|de melk|A Mary le encanta *la leche*.|Mary is dol op melk.|Ser la leche = ongelooflijk zijn, goed of slecht.
+el azúcar|de suiker|*El azúcar* es dulce.|Suiker is zoet.
+el zumo|het sap|Quisiera un *zumo* de naranja.|Ik wil graag een sinaasappelsap.|In Latijns-Amerika: jugo. In Spanje: zumo.
+el hielo|het ijs (blokjes)|*El hielo* se derritió.|Het ijs is gesmolten.
+el vaso|het glas|Hay poca agua en *el vaso*.|Er is weinig water in het glas.
+la copa|het glas (op voet), de borrel|Se le cayó *la copa*.|Hij liet het glas vallen.
+la botella|de fles|¿Qué hay en *la botella*?|Wat zit er in de fles?
 el plato|het bord, het gerecht|¿Cuál es el *plato* del día?|Wat is de dagschotel?
-la cuchara|de lepel|Me falta una *cuchara*.|Ik mis een lepel.
-el tenedor|de vork|¿Me traes otro *tenedor*?|Breng je me een andere vork?
-el cuchillo|het mes|Este *cuchillo* no corta.|Dit mes snijdt niet.
-la servilleta|het servet|¿Hay *servilletas*?|Zijn er servetten?
+la cuchara|de lepel|Dame *la cuchara*.|Geef me de lepel.
+el tenedor|de vork|¿Podría traernos un *tenedor*?|Zou u ons een vork kunnen brengen?
+el cuchillo|het mes|*El cuchillo* no está afilado.|Het mes is niet scherp.
+la servilleta|het servet|Aquí falta una *servilleta*.|Hier ontbreekt een servet.
 la tapa|het hapje|Con la caña te ponen una *tapa*.|Bij je biertje krijg je een hapje.|In Granada en Almería vaak gratis, in Barcelona meestal niet.
-la ración|de portie (om te delen)|Una *ración* de calamares.|Een portie calamares.
-compartir|delen|Pedimos varias cosas para *compartir*.|We bestellen verschillende dingen om te delen.
-el pan|het brood|¿Nos pones más *pan*?|Geef je ons nog wat brood?
-la tostada|de toast|Una *tostada* con tomate.|Een toast met tomaat.|Met tomaat, olijfolie en zout: het ontbijt van half Spanje.
-el bocadillo|het broodje (stokbrood)|Un *bocadillo* de tortilla.|Een broodje tortilla.|Op stokbrood. Een sándwich is van gewoon witbrood.
-la tortilla|de aardappelomelet|¿La *tortilla* con cebolla o sin cebolla?|De tortilla met ui of zonder ui?|Over de ui wordt serieus ruzie gemaakt.
-el jamón|de ham|Este *jamón* está buenísimo.|Deze ham is heerlijk.
-el queso|de kaas|Un poco de *queso* manchego.|Een beetje manchegokaas.
-el huevo|het ei|Dos *huevos* fritos con patatas.|Twee gebakken eieren met aardappelen.
-la patata|de aardappel|Unas *patatas* bravas.|Een portie patatas bravas.|In Latijns-Amerika en op de Canarische Eilanden: papa.
+la ración|de portie (om te delen)|¿Quiere otra *ración*?|Wilt u nog een portie?
+compartir|delen|Debes *compartir* tu trabajo con otros.|Je moet je werk met anderen delen.
+el pan|het brood|¿Quién se comió *el pan*?|Wie heeft het brood opgegeten?
+la tostada|de toast|He quemado *la tostada*.|Ik heb de toast laten aanbranden.|Met tomaat, olijfolie en zout: het ontbijt van half Spanje.
+el bocadillo|het broodje (stokbrood)|Deme un *bocadillo* de jamón.|Geeft u me een broodje ham.|Op stokbrood. Een sándwich is van gewoon witbrood.
+la tortilla|de aardappelomelet|Eché dos quesitos en *la tortilla*.|Ik heb twee smeerkaasjes in de tortilla gedaan.|Over de ui wordt serieus ruzie gemaakt.
+el jamón|de ham|*El jamón* está salado.|De ham is zout.
+el queso|de kaas|Me comí *el queso*.|Ik heb de kaas opgegeten.
+el huevo|het ei|Coge un *huevo* de la nevera.|Neem een ei uit de koelkast.
+la patata|de aardappel|Di *patata*.|Zeg eens cheese. (Letterlijk: zeg aardappel.)|In Latijns-Amerika en op de Canarische Eilanden: papa.
 la carne|het vlees|No como *carne*.|Ik eet geen vlees.
-el pollo|de kip|El *pollo* lleva ajo.|In de kip zit knoflook.
-el pescado|de vis (op je bord)|Hoy hay *pescado* fresco.|Vandaag is er verse vis.|De vis die nog zwemt heet pez.
-las gambas|de garnalen|Unas *gambas* al ajillo.|Garnalen in knoflookolie.
-el arroz|de rijst|El *arroz* tarda veinte minutos.|De rijst duurt twintig minuten.|Paella eet je tussen de middag, zelden 's avonds.
-la ensalada|de salade|Una *ensalada* mixta para empezar.|Een gemengde salade om te beginnen.
-la sopa|de soep|La *sopa* está caliente.|De soep is heet.
-el postre|het toetje|De *postre* quiero flan.|Als toetje wil ik flan.
-el helado|het ijsje|¿Nos comemos un *helado*?|Zullen we een ijsje eten?
-la sal|het zout|A esto le falta *sal*.|Hier moet nog zout bij.
-el aceite|de olie|Pan con *aceite* y sal.|Brood met olie en zout.
-picante|pittig, heet|¿Es muy *picante*?|Is het heel pittig?
-frío|koud|La cerveza está muy *fría*.|Het bier is heel koud.
-caliente|heet, warm (om aan te raken)|Cuidado, está *caliente*.|Pas op, het is heet.|Zeg nooit estoy caliente als je het warm hebt. Dat betekent iets anders. Het is tengo calor.
-rico|lekker, rijk|¡Qué *rico* está esto!|Wat is dit lekker!
-el hambre|de honger|Tengo mucha *hambre*.|Ik heb veel honger.
-la sed|de dorst|Tengo *sed*, ¿hay agua?|Ik heb dorst, is er water?
-otro|een andere, nog een|¿Nos pones *otra* ronda?|Doe je ons nog een rondje?|Nooit un otro. Gewoon otro.
+el pollo|de kip|Bueno, entonces quiero *pollo*.|Nou, dan neem ik kip.
+el pescado|de vis (op je bord)|Prefiero *el pescado* a la carne.|Ik heb liever vis dan vlees.|De vis die nog zwemt heet pez.
+las gambas|de garnalen|El cóctel de *gambas* estaba delicioso.|De garnalencocktail was heerlijk.
+el arroz|de rijst|*El arroz* crece en países cálidos.|Rijst groeit in warme landen.|Paella eet je tussen de middag, zelden 's avonds.
+la ensalada|de salade|Me gusta *la ensalada* de patatas.|Ik hou van aardappelsalade.
+la sopa|de soep|*La sopa* está demasiado caliente.|De soep is te heet.
+el postre|het toetje|¿Cuál es tu *postre* favorito?|Wat is je lievelingstoetje?
+el helado|het ijsje|Me gusta *el helado* de chocolate.|Ik hou van chocolade-ijs.
+la sal|het zout|¿Puede pasarme *la sal*?|Kunt u mij het zout even aangeven?
+el aceite|de olie|*El aceite* no se mezcla con el agua.|Olie mengt niet met water.
+picante|pittig, heet|¿Te gusta la comida *picante*?|Hou je van pittig eten?
+frío|koud|Ufff, hace mucho *frío* hoy.|Tjonge, het is vandaag erg koud.
+caliente|heet, warm (om aan te raken)|¿Quién quiere chocolate *caliente*?|Wie wil er warme chocolademelk?|Zeg nooit estoy caliente als je het warm hebt. Dat betekent iets anders. Het is tengo calor.
+rico|lekker, rijk|Está *rico*. Deberías probarlo.|Het is lekker. Je moet het eens proeven.
+el hambre|de honger|¿No tenéis *hambre*?|Hebben jullie geen honger?
+la sed|de dorst|Tengo tanta *sed*.|Ik heb zo'n dorst.
+otro|een andere, nog een|Él tiene *otro* hijo.|Hij heeft nog een zoon.|Nooit un otro. Gewoon otro.
 más|meer|¿Quieres *más* vino?|Wil je meer wijn?
-menos|minder|Con *menos* sal, por favor.|Met minder zout, alsjeblieft.
-un poco de|een beetje|*Un poco de* leche, gracias.|Een beetje melk, bedankt.
-para mí|voor mij|*Para mí* una caña.|Voor mij een biertje.
+menos|minder|Peso más o *menos* 60 kilos.|Ik weeg rond de 60 kilo.
+un poco de|een beetje|Hace *un poco de* frío hoy.|Het is een beetje koud vandaag.
+para mí|voor mij|¿Hay mensajes *para mí*?|Zijn er berichten voor mij?
 ¿me pones...?|mag ik ... (bestellen)|*¿Me pones* una caña?|Mag ik een biertje?|Zo bestelt iedereen. Quiero una caña klinkt kortaf.
-¿algo más?|nog iets?|Aquí tenéis. *¿Algo más?*|Alstublieft. Nog iets?
-nada más|verder niets|*Nada más*, gracias.|Verder niets, bedankt.
-la propina|de fooi|Déjale algo de *propina*.|Laat wat fooi voor hem achter.|Een paar munten is genoeg. Twintig procent doet niemand.
+¿algo más?|nog iets?|¿Hay *algo más* para comer?|Is er nog iets te eten?
+nada más|verder niets|Hoy no tengo *nada más* que hacer.|Ik heb vandaag verder niets te doen.
+la propina|de fooi|¿Cuánto dan de *propina* en España?|Hoeveel fooi geven ze in Spanje?|Een paar munten is genoeg. Twintig procent doet niemand.
 invitar|trakteren, uitnodigen|Hoy *invito* yo.|Vandaag betaal ik.|Te invito betekent: ik betaal voor jou.
-el baño|de wc, de badkamer|¿El *baño*, por favor?|De wc, alstublieft?|In bars staat er vaak aseos of servicios.
-reservar|reserveren|Quería *reservar* para cuatro.|Ik wilde graag voor vier reserveren.
-alérgico|allergisch|Soy *alérgico* a los frutos secos.|Ik ben allergisch voor noten.
-¡que aproveche!|eet smakelijk!|Aquí tenéis, *¡que aproveche!*|Alstublieft, eet smakelijk!|Ook onbekenden zeggen het als ze langs je tafel lopen.
+el baño|de wc, de badkamer|¿Dónde está *el baño*?|Waar is het toilet?|In bars staat er vaak aseos of servicios.
+reservar|reserveren|Me gustaría *reservar* mesa para dos.|Ik wil graag een tafel voor twee reserveren.
+alérgico|allergisch|Soy *alérgico* a los cacahuetes.|Ik ben allergisch voor pinda's.
+¡que aproveche!|eet smakelijk!|*Que aproveche*.|Eet smakelijk!|Ook onbekenden zeggen het als ze langs je tafel lopen.
 ` });
 WIJKEN.push({ naam: 'El Mercado', nl: 'De markt', niveau: 'A2', over: 'Boodschappen, kleren, geld', w: `
-el mercado|de markt|Los sábados voy al *mercado*.|Op zaterdag ga ik naar de markt.
+el mercado|de markt|Tengo que ir al *mercado*.|Ik moet naar de markt.
 la compra|de boodschappen|Tengo que hacer la *compra*.|Ik moet boodschappen doen.|Hacer la compra is eten kopen. Ir de compras is shoppen.
-el supermercado;el súper|de supermarkt|El *supermercado* cierra a las nueve.|De supermarkt sluit om negen uur.|In het dagelijks leven: el súper.
-la tienda|de winkel|Esta *tienda* abre los domingos.|Deze winkel is op zondag open.
-comprar|kopen|He *comprado* fruta.|Ik heb fruit gekocht.
-vender|verkopen|Aquí *venden* pan muy bueno.|Hier verkopen ze heel lekker brood.
+el supermercado;el súper|de supermarkt|Mi casa queda cerca del *supermercado*.|Mijn huis is dicht bij de supermarkt.|In het dagelijks leven: el súper.
+la tienda|de winkel|¿Irás conmigo a *la tienda*?|Ga je met me mee naar de winkel?
+comprar|kopen|Quiero *comprar* una bicicleta nueva.|Ik wil een nieuwe fiets kopen.
+vender|verkopen|Voy a *vender* mi casa.|Ik ga mijn huis verkopen.
 costar|kosten|¿Cuánto *cuesta* esta camiseta?|Hoeveel kost dit T-shirt?
-¿cuánto es?|hoeveel is het bij elkaar?|Vale, *¿cuánto es?*|Oké, hoeveel is het bij elkaar?
-barato|goedkoop|Este barrio es más *barato*.|Deze buurt is goedkoper.
-caro|duur|El alquiler está muy *caro*.|De huur is erg duur.
-el precio|de prijs|El *precio* ha subido.|De prijs is gestegen.
-el dinero|het geld|No llevo *dinero* encima.|Ik heb geen geld bij me.|Op straat: pasta. No tengo pasta.
-la rebaja|de korting, de uitverkoop|En enero hay *rebajas*.|In januari is er uitverkoop.
-gratis|gratis|Los lunes el museo es *gratis*.|Op maandag is het museum gratis.
-el cambio|het wisselgeld|Aquí tiene su *cambio*.|Hier is uw wisselgeld.
-la bolsa|de tas (plastic of papier)|¿Quiere una *bolsa*?|Wilt u een tasje?
-la cola|de rij|Hay mucha *cola* en la caja.|Er staat een lange rij bij de kassa.
+¿cuánto es?|hoeveel is het bij elkaar?|¿*Cuánto es* en total?|Hoeveel is het in totaal?
+barato|goedkoop|Este vestido es muy *barato*.|Deze jurk is erg goedkoop.
+caro|duur|¡Eso es muy *caro*!|Dat is zeer duur!
+el precio|de prijs|¿*El precio* incluye el desayuno?|Is de prijs inclusief ontbijt?
+el dinero|het geld|¿Dónde encontró *el dinero*?|Waar vond hij het geld?|Op straat: pasta. No tengo pasta.
+la rebaja|de korting, de uitverkoop|Compré el coche con una *rebaja* del 10%.|Ik kocht de auto met 10% korting.
+gratis|gratis|Las bebidas eran *gratis*.|De drankjes waren gratis.
+el cambio|het wisselgeld|¡Guarde *el cambio*!|Houd het wisselgeld maar!
+la bolsa|de tas (plastic of papier)|Quiero aquella *bolsa*.|Ik wil die tas.
+la cola|de rij|Era el tercero de *la cola*.|Ik was de derde in de rij.
 ¿quién es el último?|wie is de laatste (in de rij)?|Perdonen, *¿quién es el último?*|Pardon, wie is de laatste?|Zo werkt een rij zonder rij: je onthoudt gewoon wie voor je is.
-la fruta|het fruit|La *fruta* de temporada es más barata.|Fruit van het seizoen is goedkoper.
-la verdura|de groente|Como mucha *verdura*.|Ik eet veel groente.
-la manzana|de appel|Un kilo de *manzanas*, por favor.|Een kilo appels, alstublieft.|Ook: een huizenblok.
-la naranja|de sinaasappel|Las *naranjas* de Valencia.|De sinaasappels uit Valencia.
-el plátano|de banaan|Los *plátanos* de Canarias están buenos.|De bananen van de Canarische Eilanden zijn lekker.
-el limón|de citroen|Agua con *limón*.|Water met citroen.
-la fresa|de aardbei|Ya hay *fresas* de Huelva.|Er zijn al aardbeien uit Huelva.
-el tomate|de tomaat|Medio kilo de *tomates*.|Een halve kilo tomaten.
-la cebolla|de ui|Corta la *cebolla* muy fina.|Snijd de ui heel fijn.
-el ajo|de knoflook|Un diente de *ajo*.|Een teentje knoflook.
-el pimiento|de paprika|*Pimientos* verdes o rojos.|Groene of rode paprika's.
-la lechuga|de sla|Lava bien la *lechuga*.|Was de sla goed.
-la zanahoria|de wortel|Una bolsa de *zanahorias*.|Een zak wortels.
-la mantequilla|de boter|No queda *mantequilla*.|Er is geen boter meer.
-la harina|de bloem, het meel|Necesito *harina* para el bizcocho.|Ik heb bloem nodig voor de cake.
-la lata|het blikje|Una *lata* de atún.|Een blikje tonijn.|Dar la lata = iemand aan zijn hoofd zeuren.
-el atún|de tonijn|Ensalada con *atún*.|Salade met tonijn.
-medio kilo|een halve kilo|*Medio kilo* de gambas.|Een halve kilo garnalen.
-la docena|het dozijn|Una *docena* de huevos.|Een dozijn eieren.
-maduro|rijp|¿Este melón está *maduro*?|Is deze meloen rijp?
-fresco|vers, fris|El pescado es muy *fresco*.|De vis is heel vers.|Hace fresco = het is frisjes.
-probar|proeven, proberen|¿Puedo *probar* el queso?|Mag ik de kaas proeven?
+la fruta|het fruit|Toda *la fruta* se puso mala.|Al het fruit was bedorven.
+la verdura|de groente|Tienes que escurrir *la verdura*.|Je moet de groente laten uitlekken.
+la manzana|de appel|¿Quién robó *la manzana*?|Wie heeft de appel gestolen?|Ook: een huizenblok.
+la naranja|de sinaasappel|Vendemos zumo de *naranja*.|Wij verkopen sinaasappelsap.
+el plátano|de banaan|Este *plátano* está podrido.|Deze banaan is rot.
+el limón|de citroen|Un té con *limón*, por favor.|Een thee met citroen, alstublieft.
+la fresa|de aardbei|Pruebe un poco de esta mermelada de *fresa*.|Proef een beetje van deze aardbeienjam.
+el tomate|de tomaat|Mete la ensalada de *tomate* en el frigorífico.|Zet de tomatensalade in de koelkast.
+la cebolla|de ui|No me gusta el sabor de *la cebolla*.|Ik hou niet van de smaak van ui.
+el ajo|de knoflook|Se nota el sabor a *ajo*.|Je proeft de knoflook.
+el pimiento|de paprika|¿Usted come *pimiento*?|Eet u paprika?
+la lechuga|de sla|Lava *la lechuga*.|Was de sla.
+la zanahoria|de wortel|No me gustan las *zanahorias*.|Ik lust geen wortels.
+la mantequilla|de boter|Esta mañana, he comido pan con *mantequilla*.|Deze morgen heb ik brood met boter gegeten.
+la harina|de bloem, het meel|*La harina* se hace con trigo.|Meel wordt van tarwe gemaakt.
+la lata|het blikje|Quiero una *lata* de tomates.|Ik wil een blik tomaten.|Dar la lata = iemand aan zijn hoofd zeuren.
+el atún|de tonijn|¿Tienen *atún*?|Hebben jullie tonijn?
+medio kilo|een halve kilo|¿Cuánto cuesta *medio kilo*?|Hoeveel kost een halve kilogram?
+la docena|het dozijn|Él compró una *docena* de huevos.|Hij kocht een dozijn eieren.
+maduro|rijp|Estas ciruelas están *maduras*.|Deze pruimen zijn rijp.
+fresco|vers, fris|¿Cómo elijo pescado *fresco*?|Hoe kies ik verse vis uit?|Hace fresco = het is frisjes.
+probar|proeven, proberen|Vamos a *probar* el nuevo material.|We gaan het nieuwe materiaal uitproberen.
 probarse|passen (kleren)|¿Me lo puedo *probar*?|Mag ik het passen?
-el probador|de paskamer|Los *probadores* están al fondo.|De paskamers zijn achterin.
-la talla|de maat (kleding)|¿Qué *talla* usas?|Welke maat heb je?|Bij schoenen: el número.
-la ropa|de kleren|Necesito *ropa* de verano.|Ik heb zomerkleren nodig.
-la camiseta|het T-shirt|Esta *camiseta* me queda grande.|Dit T-shirt is me te groot.
-la camisa|het overhemd, de blouse|Lleva una *camisa* blanca.|Hij draagt een wit overhemd.
-los pantalones|de broek|Estos *pantalones* son cómodos.|Deze broek zit lekker.
-los vaqueros|de spijkerbroek|Unos *vaqueros* negros.|Een zwarte spijkerbroek.|Letterlijk: de cowboys.
-la falda|de rok|La *falda* es demasiado corta.|De rok is te kort.
-el vestido|de jurk|¡Qué *vestido* tan bonito!|Wat een mooie jurk!
-el jersey|de trui|Coge un *jersey*, que refresca.|Neem een trui mee, het koelt af.
-la chaqueta|het jasje, de jas|Me he dejado la *chaqueta*.|Ik heb mijn jas laten liggen.
-el abrigo|de winterjas|En Burgos necesitas *abrigo*.|In Burgos heb je een winterjas nodig.
-los zapatos|de schoenen|Estos *zapatos* me hacen daño.|Deze schoenen doen me pijn.
-las zapatillas|de sneakers, de pantoffels|Voy en *zapatillas* a todas partes.|Ik ga overal op sneakers heen.
+el probador|de paskamer|*El probador* está ocupado.|De paskamer is bezet.
+la talla|de maat (kleding)|¿Tiene una *talla* más grande?|Heeft u een grotere maat?|Bij schoenen: el número.
+la ropa|de kleren|Quítate *la ropa* mojada.|Trek je natte kleren uit.
+la camiseta|het T-shirt|Esta *camiseta* es demasiado pequeña para mí.|Dit T-shirt is te klein voor mij.
+la camisa|het overhemd, de blouse|Llevas *la camisa* al revés.|Je draagt je overhemd binnenstebuiten.
+los pantalones|de broek|Ésos son mis *pantalones*.|Dat is mijn broek.
+los vaqueros|de spijkerbroek|*Los vaqueros* tardan una eternidad en secarse.|Spijkerbroeken doen er eeuwig over om te drogen.|Letterlijk: de cowboys.
+la falda|de rok|Me gusta esta *falda*, ¿puedo probármela?|Deze rok bevalt mij, mag ik hem even passen?
+el vestido|de jurk|Compra *el vestido* que quieras.|Koop de jurk die je wilt.
+el jersey|de trui|¿Qué te parece este *jersey*?|Wat vind je van deze trui?
+la chaqueta|het jasje, de jas|*La chaqueta* tiene botones.|Er zitten knopen op het jasje.
+el abrigo|de winterjas|¿Por qué no te quitas *el abrigo*?|Waarom doe je je jas niet uit?
+los zapatos|de schoenen|Quítese *los zapatos*.|Doe uw schoenen uit.
+las zapatillas|de sneakers, de pantoffels|Me tengo que comprar unas *zapatillas* más cómodas.|Ik moet sneakers kopen die lekkerder zitten.
 los calcetines|de sokken|Me falta un *calcetín*.|Ik mis een sok.
-las gafas de sol|de zonnebril|He perdido las *gafas de sol*.|Ik ben mijn zonnebril kwijt.
-el bolso|de handtas|Lo tengo en el *bolso*.|Ik heb het in mijn tas.
-llevar|dragen, meenemen|¿Qué *llevas* en la mochila?|Wat heb je in je rugzak?|Me lo llevo = ik neem hem (in een winkel).
-quedar bien|goed staan (kleren)|Te *queda* muy *bien*.|Het staat je heel goed.
-me lo llevo|ik neem hem (kopen)|Vale, *me lo llevo*.|Oké, ik neem hem.
+las gafas de sol|de zonnebril|Él lleva *gafas de sol*.|Hij draagt een zonnebril.
+el bolso|de handtas|A ella le robaron *el bolso*.|Haar handtas is gestolen.
+llevar|dragen, meenemen|¿Qué tengo que *llevar*?|Wat moet ik meenemen?|Me lo llevo = ik neem hem (in een winkel).
+quedar bien|goed staan (kleren)|El negro te *queda bien*.|Zwart staat je goed.
+me lo llevo|ik neem hem (kopen)|¿Está bien si *me lo llevo*?|Is het goed als ik hem meeneem?
 buscar|zoeken|*Busco* un regalo para mi madre.|Ik zoek een cadeau voor mijn moeder.
-encontrar|vinden|No *encuentro* las llaves.|Ik vind de sleutels niet.
+encontrar|vinden|No puedo *encontrar* mi reloj.|Ik kan mijn horloge niet vinden.
 elegir|kiezen|No sé cuál *elegir*.|Ik weet niet welke ik moet kiezen.
-cambiar|ruilen, veranderen|Quería *cambiar* esta camisa.|Ik wilde dit overhemd graag ruilen.
-devolver|terugbrengen, teruggeven|¿Puedo *devolverlo*?|Kan ik het terugbrengen?
-el ticket|de bon|Sin *ticket* no se puede cambiar.|Zonder bon kun je niet ruilen.
-la caja|de kassa, de doos|Se paga en la *caja*.|Je betaalt bij de kassa.
-abierto|open|¿Está *abierto* mañana?|Is het morgen open?
-cerrado|dicht, gesloten|A las tres todo está *cerrado*.|Om drie uur is alles dicht.|Kleine winkels sluiten vaak van twee tot vijf.
+cambiar|ruilen, veranderen|Me gustaría *cambiar* dinero.|Ik zou graag geld wisselen.
+devolver|terugbrengen, teruggeven|¿Cuándo debo *devolver* el coche?|Wanneer moet ik de auto terugbrengen?
+el ticket|de bon|Dale este *ticket* al primero que venga.|Geef dit bonnetje aan de eerste die komt.
+la caja|de kassa, de doos|Hay seis manzanas en *la caja*.|Er zitten zes appels in de doos.
+abierto|open|¿Está *abierto* el museo hoy?|Is het museum vandaag open?
+cerrado|dicht, gesloten|El caso está *cerrado*.|De zaak is gesloten.|Kleine winkels sluiten vaak van twee tot vijf.
 el regalo|het cadeau|Es un *regalo* para ti.|Het is een cadeau voor jou.
-el color|de kleur|¿Lo tenéis en otro *color*?|Hebben jullie het in een andere kleur?
-rojo|rood|Un bolso *rojo*.|Een rode tas.
-azul|blauw|El cielo está muy *azul*.|De lucht is heel blauw.
-verde|groen|Me gusta el *verde*.|Ik hou van groen.|Chiste verde = een schuine mop.
-negro|zwart|Va siempre de *negro*.|Ze draagt altijd zwart.
-blanco|wit|Las casas *blancas* del pueblo.|De witte huizen van het dorp.
+el color|de kleur|¿Te gusta este *color*?|Vind je deze kleur leuk?
+rojo|rood|El libro es *rojo*.|Het boek is rood.
+azul|blauw|El cielo es *azul*.|De lucht is blauw.
+verde|groen|La falda es *verde*.|De rok is groen.|Chiste verde = een schuine mop.
+negro|zwart|El *negro* te sienta bien.|Zwart staat je goed.
+blanco|wit|Mi perro es *blanco*.|Mijn hond is wit.
 demasiado|te, te veel|Es *demasiado* caro.|Het is te duur.
-bastante|behoorlijk, genoeg|Está *bastante* bien.|Het is best goed.
-estoy mirando|ik kijk even rond|Gracias, solo *estoy mirando*.|Bedankt, ik kijk alleen even rond.
+bastante|behoorlijk, genoeg|Eso es *bastante* normal.|Dat is redelijk normaal.
+estoy mirando|ik kijk even rond|Sólo *estoy mirando*, gracias.|Ik kijk alleen even, dank u.
 ` });
 WIJKEN.push({ naam: 'El Metro', nl: 'De metro', niveau: 'A2', over: 'De weg vinden en reizen', w: `
-el metro|de metro|El *metro* está a dos minutos.|De metro is op twee minuten.
+el metro|de metro|¿Dónde cojo *el metro*?|Waar kan ik de metro nemen?
 el tren|de trein|El *tren* sale a las seis.|De trein vertrekt om zes uur.
-el autobús|de bus|El *autobús* no viene.|De bus komt niet.|Het streekvervoer tussen steden heet autocar of gewoon bus.
-el coche|de auto|Vamos en *coche*.|We gaan met de auto.|In Latijns-Amerika: carro of auto.
-la bici|de fiets|En Sevilla voy en *bici*.|In Sevilla ga ik op de fiets.
-el avión|het vliegtuig|El *avión* llega con retraso.|Het vliegtuig heeft vertraging.
-el barco|de boot|Vamos en *barco* a Formentera.|We gaan met de boot naar Formentera.
-a pie;andando|te voet|Está a diez minutos *a pie*.|Het is tien minuten te voet.|Vaker hoor je andando: vamos andando.
-la estación|het station|Quedamos en la *estación*.|We spreken af op het station.|Ook: het seizoen.
+el autobús|de bus|Vamos, ha llegado *el autobús*.|Kom, de bus is er.|Het streekvervoer tussen steden heet autocar of gewoon bus.
+el coche|de auto|Está lavando *el coche*.|Hij is de auto aan het wassen.|In Latijns-Amerika: carro of auto.
+la bici|de fiets|Su *bici* es azul.|Zijn fiets is blauw.
+el avión|het vliegtuig|Prefiero viajar en *avión*.|Ik ga liever met het vliegtuig.
+el barco|de boot|Hay muchas ratas en *el barco*.|Er zijn veel ratten op het schip.
+a pie;andando|te voet|Ella va al colegio *a pie*.|Ze gaat te voet naar school.|Vaker hoor je andando: vamos andando.
+la estación|het station|¿Dónde está *la estación* de tren?|Waar is het treinstation?|Ook: het seizoen.
 la parada|de halte|Me bajo en la próxima *parada*.|Ik stap uit bij de volgende halte.
-el aeropuerto|het vliegveld|¿Cómo llego al *aeropuerto*?|Hoe kom ik op het vliegveld?
-el andén|het perron|El tren sale del *andén* cuatro.|De trein vertrekt van perron vier.
-la línea|de lijn|Coge la *línea* uno.|Neem lijn één.
-el billete|het kaartje (vervoer), het bankbiljet|Un *billete* de ida y vuelta.|Een retourtje.|Voor een museum of concert is het una entrada.
-ida y vuelta|heen en terug|¿Solo ida o *ida y vuelta*?|Enkele reis of heen en terug?
-coger|pakken, nemen|*Cogemos* el metro.|We nemen de metro.|In Spanje heel gewoon. In Mexico en Argentinië is het een schuttingwoord.
-subir|omhooggaan, instappen|*Sube*, que nos vamos.|Stap in, we gaan.
-bajar|omlaaggaan, uitstappen|¿*Bajas* en esta?|Stap je hier uit?
-llegar|aankomen|¿A qué hora *llegas*?|Hoe laat kom je aan?
-salir|vertrekken, uitgaan|¿*Salimos* esta noche?|Gaan we vanavond uit?
-volver|terugkomen|*Vuelvo* en cinco minutos.|Ik ben over vijf minuten terug.
-venir|komen (naar de spreker)|¿*Vienes* a mi casa?|Kom je naar mijn huis?|Naar de ander toe is het ir: voy a tu casa, ook aan de telefoon.
-perder|missen, verliezen|He *perdido* el tren.|Ik heb de trein gemist.
-perderse|verdwalen|Nos hemos *perdido*.|We zijn verdwaald.
-esperar|wachten, hopen|Te *espero* en la puerta.|Ik wacht op je bij de deur.
-la derecha|rechts (de rechterkant)|Está a la *derecha*.|Het is aan de rechterkant.|Let op de a: derecho betekent rechtdoor.
+el aeropuerto|het vliegveld|¿Dónde está *el aeropuerto*?|Waar is de luchthaven?
+el andén|het perron|Su tren sale del *andén* 10.|Uw trein vertrekt van perron 10.
+la línea|de lijn|*La línea* está ocupada.|De lijn is bezet.
+el billete|het kaartje (vervoer), het bankbiljet|¿Compraste un *billete* de ida y vuelta?|Heb je een retourkaartje gekocht?|Voor een museum of concert is het una entrada.
+ida y vuelta|heen en terug|¿*Ida y vuelta*, o sólo ida?|Heen en terug of enkele reis?
+coger|pakken, nemen|Puedes *coger* mi coche si quieres.|Je kunt mijn auto nemen als je wilt.|In Spanje heel gewoon. In Mexico en Argentinië is het een schuttingwoord.
+subir|omhooggaan, instappen|Se apresuró para *subir* al autobús.|Hij haastte zich om in de bus te stappen.
+bajar|omlaaggaan, uitstappen|Ayúdame a *bajar* del coche.|Help me uit de auto te stappen.
+llegar|aankomen|¡Date prisa! Vamos a *llegar* tarde.|Schiet op! We komen te laat.
+salir|vertrekken, uitgaan|Ella acaba de *salir*.|Ze is net vertrokken.
+volver|terugkomen|Debes *volver* antes de las diez.|Je moet voor 10 uur terug zijn.
+venir|komen (naar de spreker)|¿Por qué no puedes *venir*?|Waarom kun je niet komen?|Naar de ander toe is het ir: voy a tu casa, ook aan de telefoon.
+perder|missen, verliezen|No tengo nada que *perder*.|Ik heb niets te verliezen.
+perderse|verdwalen|Es fácil *perderse*.|Het is makkelijk om te verdwalen.
+esperar|wachten, hopen|¿Le he hecho *esperar* mucho?|Heb ik u lang laten wachten?
+la derecha|rechts (de rechterkant)|Gira a *la derecha* en el cruce.|Sla rechtsaf bij het kruispunt.|Let op de a: derecho betekent rechtdoor.
 la izquierda|links (de linkerkant)|Gira a la *izquierda*.|Sla linksaf.
-todo recto|rechtdoor|Sigue *todo recto*.|Ga rechtdoor.
-girar|afslaan|*Gira* en la segunda calle.|Sla af bij de tweede straat.
-seguir|doorgaan, volgen|*Sigue* hasta la plaza.|Ga door tot het plein.
+todo recto|rechtdoor|Ve *todo recto*.|Ga rechtdoor.
+girar|afslaan|Aquí no se puede *girar* a la derecha.|Je mag hier niet rechtsaf slaan.
+seguir|doorgaan, volgen|Espero que podamos *seguir* en contacto.|Ik hoop dat we contact kunnen houden.
 cruzar|oversteken|*Cruza* el puente.|Steek de brug over.
-la esquina|de hoek (buiten)|El bar está en la *esquina*.|De bar is op de hoek.|Een hoek binnenshuis is un rincón.
-el semáforo|het stoplicht|En el *semáforo*, a la derecha.|Bij het stoplicht naar rechts.
-la rotonda|de rotonde|En la *rotonda*, la primera salida.|Op de rotonde de eerste afslag.
-el puente|de brug|El *puente* de Triana.|De brug van Triana.|Ook: een lang weekend door een feestdag.
-el paso de cebra|het zebrapad|Cruza por el *paso de cebra*.|Steek over bij het zebrapad.
-cerca|dichtbij|¿Hay un cajero *cerca*?|Is er een pinautomaat in de buurt?
-lejos|ver weg|No está muy *lejos*.|Het is niet heel ver.
-al lado de|naast|Está *al lado de* la farmacia.|Het is naast de apotheek.
-enfrente|ertegenover|Vivo *enfrente* del parque.|Ik woon tegenover het park.
-delante|ervoor (plaats)|Te espero *delante* del cine.|Ik wacht op je voor de bioscoop.
-detrás|erachter|Está *detrás* de la iglesia.|Het is achter de kerk.
-entre|tussen|Está *entre* el banco y el bar.|Het is tussen de bank en de bar.
-hasta|tot|Trabajo *hasta* las tres.|Ik werk tot drie uur.
-desde|vanaf, sinds|Vivo aquí *desde* enero.|Ik woon hier sinds januari.
-el centro|het centrum|El *centro* está lleno de turistas.|Het centrum is vol toeristen.
-el barrio|de buurt, de wijk|Es un *barrio* con mucha vida.|Het is een levendige buurt.
-el pueblo|het dorp|En agosto vuelvo al *pueblo*.|In augustus ga ik terug naar het dorp.|Bijna elke Spanjaard heeft er een, via de grootouders.
-la ciudad|de stad|Es la *ciudad* más bonita de España.|Het is de mooiste stad van Spanje.
-la playa|het strand|Vamos a la *playa* este finde.|We gaan dit weekend naar het strand.
-el mar|de zee|Quiero ver el *mar*.|Ik wil de zee zien.
-la montaña|de berg|Prefiero la *montaña*.|Ik ga liever naar de bergen.
-el mapa|de kaart (plattegrond)|Míralo en el *mapa*.|Kijk op de kaart.|El mapa: mannelijk, ondanks de a.
+la esquina|de hoek (buiten)|La tienda queda en *la esquina*.|De winkel is op de hoek.|Een hoek binnenshuis is un rincón.
+el semáforo|het stoplicht|*El semáforo* cambió a rojo.|Het licht werd rood.
+la rotonda|de rotonde|En la segunda *rotonda*, gire a la derecha.|Sla bij de tweede rotonde rechtsaf.
+el puente|de brug|*El puente* está en construcción.|De brug is in aanbouw.|Ook: een lang weekend door een feestdag.
+el paso de cebra|het zebrapad|Acaban de pintar *el paso de cebra*.|Ze hebben het zebrapad net geverfd.
+cerca|dichtbij|¿Hay algún cine *cerca* de aquí?|Is er hier in de buurt een bioscoop?
+lejos|ver weg|No está *lejos* de aquí.|Het is niet ver van hier.
+al lado de|naast|Hay algunas tiendas *al lado de* mi casa.|Er zijn een paar winkels naast mijn huis.
+enfrente|ertegenover|¿Quién vive en la casa de *enfrente*?|Wie woont er in het huis hiertegenover?
+delante|ervoor (plaats)|Veámonos *delante* del teatro.|Laten we voor het theater afspreken.
+detrás|erachter|Él estaba justo *detrás* de mí.|Hij was vlak achter mij.
+entre|tussen|Hay un traidor *entre* nosotros.|Er is een verrader onder ons.
+hasta|tot|Estaré aquí *hasta* las diez.|Ik blijf hier tot tien uur.
+desde|vanaf, sinds|Llueve *desde* el jueves pasado.|Het regent al sinds vorige week donderdag.
+el centro|het centrum|Voy al *centro* de la ciudad.|Ik ga naar het stadscentrum.
+el barrio|de buurt, de wijk|Yo vivo en este *barrio*.|Ik woon in deze wijk.
+el pueblo|het dorp|Es *el pueblo* en el que nací.|Dit is het dorpje waar ik ben geboren.|Bijna elke Spanjaard heeft er een, via de grootouders.
+la ciudad|de stad|Encontré *la ciudad* en el mapa.|Ik heb de stad op de kaart gevonden.
+la playa|het strand|Nunca voy a *la playa*.|Ik ga nooit naar het strand.
+el mar|de zee|Nadábamos en *el mar*.|Wij zwommen in de zee.
+la montaña|de berg|Fuimos a *la montaña* a esquiar.|We gingen naar de bergen om te skiën.
+el mapa|de kaart (plattegrond)|Mira *el mapa* de la página 25.|Kijk naar de kaart op bladzijde 25.|El mapa: mannelijk, ondanks de a.
 el viaje|de reis|¡Buen *viaje*!|Goede reis!
-viajar|reizen|Me encanta *viajar* sola.|Ik reis dolgraag alleen.
+viajar|reizen|Eres demasiado joven para *viajar* solo.|Je bent te jong om alleen te reizen.
 las vacaciones|de vakantie|Estoy de *vacaciones*.|Ik ben op vakantie.
-la maleta|de koffer|Todavía no he hecho la *maleta*.|Ik heb mijn koffer nog niet gepakt.
-la mochila|de rugzak|Solo llevo una *mochila*.|Ik heb alleen een rugzak bij me.
-el pasaporte|het paspoort|¿Dónde está mi *pasaporte*?|Waar is mijn paspoort?
-el hotel|het hotel|El *hotel* tiene piscina.|Het hotel heeft een zwembad.
-la habitación|de kamer|Una *habitación* doble.|Een tweepersoonskamer.
-la llave|de sleutel|He dejado la *llave* dentro.|Ik heb de sleutel binnen laten liggen.
-la entrada|het kaartje (toegang), de ingang|He sacado las *entradas* del concierto.|Ik heb de kaartjes voor het concert gekocht.
-la salida|de uitgang, het vertrek|Nos vemos en la *salida*.|We zien elkaar bij de uitgang.
-el retraso|de vertraging|El vuelo tiene una hora de *retraso*.|De vlucht heeft een uur vertraging.
-tardar|erover doen, duren|¿Cuánto *tardas*?|Hoelang doe je erover?
-temprano;pronto|vroeg|Me levanto *temprano*.|Ik sta vroeg op.|Pronto betekent ook snel: hasta pronto.
-tarde|laat|Perdón, llego *tarde*.|Sorry, ik ben te laat.
+la maleta|de koffer|¿Cuál es su *maleta*?|Wat is uw koffer?
+la mochila|de rugzak|¿Puedo dejar mi *mochila* aquí?|Kan ik mijn rugzak hier laten?
+el pasaporte|het paspoort|¿Dónde tienes *el pasaporte*?|Waar heb je je paspoort?
+el hotel|het hotel|Ella está en *el hotel* ahora.|Ze is nu in het hotel.
+la habitación|de kamer|*La habitación* tiene dos ventanas.|De kamer heeft twee ramen.
+la llave|de sleutel|He perdido *la llave*.|Ik ben de sleutel kwijt.
+la entrada|het kaartje (toegang), de ingang|¿Dónde está *la entrada* del museo?|Waar is de ingang van het museum?
+la salida|de uitgang, het vertrek|*La salida* también está en la planta baja.|De uitgang bevindt zich ook op de benedenverdieping.
+el retraso|de vertraging|Perdón por *el retraso*.|Sorry voor de vertraging.
+tardar|erover doen, duren|¿Cuánto tiempo va a *tardar*?|Hoelang gaat het duren?
+temprano;pronto|vroeg|No se levanta *temprano*.|Hij staat niet vroeg op.|Pronto betekent ook snel: hasta pronto.
+tarde|laat|Perdona que llegue *tarde*.|Sorry dat ik te laat kom.
 ya|al, nu meteen|*Ya* he comido.|Ik heb al gegeten.|Ya voy = ik kom eraan. Ya no = niet meer.
-todavía|nog (steeds)|*Todavía* no ha llegado.|Hij is er nog niet.
-rápido|snel|El AVE es muy *rápido*.|De hogesnelheidstrein is heel snel.
+todavía|nog (steeds)|*Todavía* no he comido.|Ik heb nog niet gegeten.
+rápido|snel|El automóvil corre *rápido*.|De auto rijdt snel.
 el asiento|de zitplaats|¿Está libre este *asiento*?|Is deze plaats vrij?
-lleno|vol|El metro va *lleno*.|De metro zit vol.
-vacío|leeg|El vagón está *vacío*.|De wagon is leeg.
-libre|vrij|¿Está *libre* el taxi?|Is de taxi vrij?|Alleen voor beschikbaar of vrij. Gratis is gratis.
-aparcar|parkeren|Aquí no se puede *aparcar*.|Hier mag je niet parkeren.
-conducir|autorijden|No me gusta *conducir* de noche.|Ik rijd niet graag in het donker.
-el atasco|de file|Hay un *atasco* en la M-30.|Er staat file op de M-30.
-la gasolinera|het tankstation|Para en la próxima *gasolinera*.|Stop bij het volgende tankstation.
-¿por dónde se va a...?|hoe kom ik bij ...?|Perdone, *¿por dónde se va a* la catedral?|Pardon, hoe kom ik bij de kathedraal?
+lleno|vol|El jardín estaba *lleno* de flores.|De tuin stond vol bloemen.
+vacío|leeg|El jardín está *vacío* y marrón.|De tuin is leeg en bruin.
+libre|vrij|Soy un hombre *libre*.|Ik ben een vrije man.|Alleen voor beschikbaar of vrij. Gratis is gratis.
+aparcar|parkeren|¿Dónde podemos *aparcar* el coche?|Waar kunnen we de auto parkeren?
+conducir|autorijden|Mi hermano mayor sabe *conducir*.|Mijn oudere broer kan autorijden.
+el atasco|de file|Estoy atrapado en un *atasco*.|Ik sta vast in een file.
+la gasolinera|het tankstation|Paremos en la próxima *gasolinera*.|Laten we stoppen bij het volgende benzinestation.
+¿por dónde se va a...?|hoe kom ik bij ...?|¿Podrías decirme *por dónde se va a* la estación, por favor?|Zou je me kunnen zeggen hoe ik bij het station kom?
 ` });
 WIJKEN.push({ naam: 'El Piso', nl: 'Het appartement', niveau: 'A2', over: 'Wonen, huisgenoten, je dag', w: `
-el piso|het appartement|Comparto *piso* con dos chicas.|Ik deel een appartement met twee meiden.|Ook: de verdieping. Vivo en el tercer piso.
-alquilar|huren, verhuren|Quiero *alquilar* un piso.|Ik wil een appartement huren.
-el alquiler|de huur|El *alquiler* son seiscientos euros.|De huur is zeshonderd euro.
-el casero|de huisbaas|El *casero* no contesta.|De huisbaas neemt niet op.
+el piso|het appartement|Mi *piso* no está lejos de aquí.|Mijn appartement is niet ver hiervandaan.|Ook: de verdieping. Vivo en el tercer piso.
+alquilar|huren, verhuren|¿Dónde puedo *alquilar* un coche?|Waar kan ik een auto huren?
+el alquiler|de huur|¿Has pagado *el alquiler*?|Heb je de huur betaald?
+el casero|de huisbaas|Cuando *el casero* no está, los inquilinos juegan.|Als de huisbaas er niet is, spelen de huurders.
 el compañero de piso|de huisgenoot|Mi *compañero de piso* no friega nunca.|Mijn huisgenoot wast nooit af.
-el vecino|de buurman|El *vecino* toca la trompeta.|De buurman speelt trompet.
+el vecino|de buurman|Deberías llevarte bien con *el vecino*.|Je zou goed met de buurman moeten kunnen opschieten.
 el portero automático;el telefonillo|de intercom|No funciona el *portero automático*.|De intercom werkt niet.|Meestal zeggen mensen el telefonillo.
-el ascensor|de lift|El *ascensor* está roto.|De lift is kapot.
-la escalera|de trap|Sube por la *escalera*.|Neem de trap naar boven.
-la planta|de verdieping, de plant|Vivo en la segunda *planta*.|Ik woon op de tweede verdieping.
-la planta baja|de begane grond|La tienda está en la *planta baja*.|De winkel is op de begane grond.
-la cocina|de keuken|La *cocina* es muy pequeña.|De keuken is heel klein.
-el salón|de woonkamer|El *salón* tiene mucha luz.|De woonkamer heeft veel licht.
-el dormitorio|de slaapkamer|El *dormitorio* da a la calle.|De slaapkamer ligt aan de straat.
+el ascensor|de lift|*El ascensor* no funciona.|De lift doet het niet.
+la escalera|de trap|Subió *las escaleras*.|Hij liep de trap op.
+la planta|de verdieping, de plant|Estamos en la tercera *planta*.|We zijn op de derde verdieping.
+la planta baja|de begane grond|Los aseos están en *la planta baja*.|De toiletten zijn op de begane grond.
+la cocina|de keuken|Debemos limpiar *la cocina*.|We moeten de keuken schoonmaken.
+el salón|de woonkamer|¿Comes en *el salón*?|Eet je in de woonkamer?
+el dormitorio|de slaapkamer|Se oyó un sonido en *el dormitorio*.|Er klonk een geluid in de slaapkamer.
 la ventana|het raam|Abre la *ventana*, por favor.|Doe het raam open, alsjeblieft.
 la puerta|de deur|Cierra la *puerta* con llave.|Doe de deur op slot.
 la persiana|het rolluik|Baja la *persiana*.|Doe het rolluik omlaag.|Elk Spaans huis heeft ze. Zonder slaapt niemand.
-el suelo|de vloer, de grond|El *suelo* está mojado.|De vloer is nat.
-la pared|de muur (binnen)|Las *paredes* son muy finas.|De muren zijn erg dun.
-el techo|het plafond, het dak|Hay una gotera en el *techo*.|Er zit een lek in het plafond.
-la cama|het bed|Todavía estoy en la *cama*.|Ik lig nog in bed.
-la silla|de stoel|Nos falta una *silla*.|We komen een stoel tekort.
-el sofá|de bank (meubel)|Me he dormido en el *sofá*.|Ik ben op de bank in slaap gevallen.
+el suelo|de vloer, de grond|*El suelo* está cubierto de nieve.|De grond is bedekt met sneeuw.
+la pared|de muur (binnen)|Hay un mapa en *la pared*.|Aan de muur hangt een kaart.
+el techo|het plafond, het dak|Vi una mosca en *el techo*.|Ik zag een vlieg op het plafond.
+la cama|het bed|Haz *la cama*, por favor.|Maak alsjeblieft je bed op.
+la silla|de stoel|El gato duerme sobre *la silla*.|De kat slaapt op de stoel.
+el sofá|de bank (meubel)|Está en *el sofá*.|Het ligt op de bank.
 el armario|de kast|El *armario* está lleno.|De kast is vol.
-la nevera|de koelkast|No hay nada en la *nevera*.|Er is niets in de koelkast.|Officieel frigorífico, maar iedereen zegt nevera.
-la lavadora|de wasmachine|Voy a poner una *lavadora*.|Ik ga een was draaien.
-el horno|de oven|Mete la pizza en el *horno*.|Doe de pizza in de oven.
-la sartén|de koekenpan|Calienta la *sartén*.|Verwarm de koekenpan.
-la basura|het vuilnis|Te toca sacar la *basura*.|Jij bent aan de beurt om het vuilnis buiten te zetten.
+la nevera|de koelkast|Coge un huevo de *la nevera*.|Neem een ei uit de koelkast.|Officieel frigorífico, maar iedereen zegt nevera.
+la lavadora|de wasmachine|No tengo *lavadora*.|Ik heb geen wasmachine.
+el horno|de oven|Tengo algo en *el horno*.|Ik heb iets in de oven.
+la sartén|de koekenpan|¿Dónde está *la sartén*?|Waar is de koekenpan?
+la basura|het vuilnis|Lleva afuera *la basura*.|Breng het vuilnis naar buiten.
 la luz|het licht, de stroom|Se ha ido la *luz*.|De stroom is uitgevallen.
-la calefacción|de verwarming|Enciende la *calefacción*.|Zet de verwarming aan.
-el aire acondicionado;el aire|de airco|Con este calor pongo el *aire acondicionado*.|Met deze hitte zet ik de airco aan.|Vaak gewoon el aire: pon el aire.
-encender|aanzetten, aansteken|*Enciende* la luz.|Doe het licht aan.
-apagar|uitzetten|*Apaga* la tele, por favor.|Zet de tv uit, alsjeblieft.
-abrir|openen|¿Me *abres*?|Doe je even open?
+la calefacción|de verwarming|*La calefacción* está averiada.|De verwarming is kapot.
+el aire acondicionado;el aire|de airco|*El aire acondicionado* está fortísimo.|De airco staat keihard.|Vaak gewoon el aire: pon el aire.
+encender|aanzetten, aansteken|¿Querría por favor *encender* la luz?|Zou u het licht aan willen doen?
+apagar|uitzetten|¿Puedes *apagar* la luz?|Kun je het licht uitdoen?
+abrir|openen|¿Puedes *abrir* la ventana?|Kun je het raam opendoen?
 cerrar|sluiten|¿A qué hora *cerráis*?|Hoe laat sluiten jullie?
-limpiar|schoonmaken|Los domingos *limpiamos* el piso.|Op zondag maken we het appartement schoon.
-limpio|schoon|El baño está *limpio*.|De badkamer is schoon.
+limpiar|schoonmaken|Debería *limpiar* esa habitación.|Ik zou die kamer moeten schoonmaken.
+limpio|schoon|Ella siempre mantiene su cuarto *limpio*.|Ze houdt haar kamer altijd schoon.
 sucio|vies|Los platos están *sucios*.|De borden zijn vies.
-fregar|afwassen, dweilen|Yo cocino y tú *friegas*.|Ik kook en jij wast af.
+fregar|afwassen, dweilen|No me gusta *fregar* los platos.|Ik hou niet van afwassen.
 barrer|vegen|He *barrido* la cocina.|Ik heb de keuken geveegd.
 cocinar|koken|No sé *cocinar*.|Ik kan niet koken.
-lavar|wassen|Tengo que *lavar* esta camisa.|Ik moet dit overhemd wassen.
+lavar|wassen|Tienes que *lavar* unos vasos.|Je moet een paar glazen wassen.
 la ropa sucia|de vuile was|Hay una montaña de *ropa sucia*.|Er ligt een berg vuile was.
-romper|breken|He *roto* un vaso.|Ik heb een glas gebroken.
-roto|kapot|El grifo está *roto*.|De kraan is kapot.
-arreglar|repareren, regelen|¿Quién lo va a *arreglar*?|Wie gaat het repareren?
-funcionar|werken (van een apparaat)|El wifi no *funciona*.|De wifi werkt niet.|Zeg nooit el wifi no trabaja. Trabajar is voor mensen.
+romper|breken|No puede hacer una tortilla sin *romper* los huevos.|Je kunt geen omelet maken zonder eieren te breken.
+roto|kapot|Este reloj está *roto*.|Deze klok is kapot.
+arreglar|repareren, regelen|Quiero *arreglar* este reloj.|Ik wil deze klok repareren.
+funcionar|werken (van een apparaat)|Eso no va a *funcionar*.|Dat zal niet werken.|Zeg nooit el wifi no trabaja. Trabajar is voor mensen.
 el ordenador|de computer|Se me ha roto el *ordenador*.|Mijn computer is kapotgegaan.|In Latijns-Amerika: computadora.
-el móvil|de mobiele telefoon|Me he quedado sin batería en el *móvil*.|De batterij van mijn mobiel is leeg.
+el móvil|de mobiele telefoon|Necesito cargar mi *móvil*.|Ik moet mijn mobiel opladen.
 el enchufe|het stopcontact|¿Dónde hay un *enchufe*?|Waar is een stopcontact?|Tener enchufe = een baan krijgen via vriendjes.
-el cargador|de oplader|¿Me dejas el *cargador*?|Mag ik je oplader lenen?
-levantarse|opstaan|*Me levanto* a las siete.|Ik sta om zeven uur op.
-despertarse|wakker worden|*Me despierto* sin alarma.|Ik word zonder wekker wakker.
-ducharse|douchen|*Me ducho* por la noche.|Ik douche 's avonds.
-vestirse|zich aankleden|Tardo una hora en *vestirme*.|Ik doe een uur over aankleden.
-acostarse|naar bed gaan|¿A qué hora *te acuestas*?|Hoe laat ga je naar bed?
-dormir|slapen|He *dormido* fatal.|Ik heb vreselijk geslapen.
-la siesta|het middagdutje|Me voy a echar la *siesta*.|Ik ga een dutje doen.|Twintig minuten is perfect. Na twee uur weet je niet meer welk jaar het is.
-quedarse|blijven|Hoy *me quedo* en casa.|Vandaag blijf ik thuis.
-mudarse|verhuizen|*Nos mudamos* en septiembre.|We verhuizen in september.
-el ruido|het lawaai|Hay mucho *ruido* en la calle.|Er is veel lawaai op straat.
-tranquilo|rustig|*Tranquilo*, no pasa nada.|Rustig maar, er is niets aan de hand.
-cómodo|comfortabel, lekker zittend|Este sofá es muy *cómodo*.|Deze bank zit heel lekker.
+el cargador|de oplader|Se me rompió *el cargador*.|Mijn oplader is kapotgegaan.
+levantarse|opstaan|Él intentó *levantarse* pronto.|Hij probeerde om vroeg op te staan.
+despertarse|wakker worden|Le cuesta *despertarse* a tiempo.|Hij heeft moeite om op tijd wakker te worden.
+ducharse|douchen|Es hora de *ducharse*.|Het is tijd om te douchen.
+vestirse|zich aankleden|Ella ayudó a su hija a *vestirse*.|Ze hielp haar dochter met aankleden.
+acostarse|naar bed gaan|Es hora de *acostarse*.|Het is tijd om naar bed te gaan.
+dormir|slapen|Anoche pude *dormir* bien.|Vannacht kon ik goed slapen.
+la siesta|het middagdutje|Voy a echarme *la siesta*.|Ik ga een middagdutje doen.|Twintig minuten is perfect. Na twee uur weet je niet meer welk jaar het is.
+quedarse|blijven|¿Cuántos días tiene previsto *quedarse*?|Hoeveel dagen bent u van plan te blijven?
+mudarse|verhuizen|Tomás quiere *mudarse* aquí.|Tomás wil hierheen verhuizen.
+el ruido|het lawaai|*El ruido* me está volviendo loco.|Het lawaai maakt me gek.
+tranquilo|rustig|Estaba *tranquilo* hasta que vi la jeringuilla.|Ik was rustig tot ik de spuit zag.
+cómodo|comfortabel, lekker zittend|Este tren es *cómodo*.|Deze trein is comfortabel.
 amueblado|gemeubileerd|¿El piso está *amueblado*?|Is het appartement gemeubileerd?
-la fianza|de borg|Son dos meses de *fianza*.|Het is twee maanden borg.
-el contrato|het contract|Lee bien el *contrato*.|Lees het contract goed.
-firmar|ondertekenen|¿Dónde tengo que *firmar*?|Waar moet ik tekenen?
-los gastos|de kosten|¿Los *gastos* están incluidos?|Zijn de kosten inbegrepen?
-la factura|de rekening (gas, stroom)|Ha llegado la *factura* de la luz.|De stroomrekening is gekomen.|In een restaurant is het la cuenta.
-tener que|moeten|*Tengo que* irme.|Ik moet gaan.
-hay que|men moet, er moet|*Hay que* comprar leche.|Er moet melk gekocht worden.|Zonder persoon. Ideaal om een huisgenoot subtiel iets te laten weten.
+la fianza|de borg|Tuvo que pagar una *fianza* alta.|Hij moest een hoge borg betalen.
+el contrato|het contract|Este *contrato* entra en vigor a medianoche.|Dit contract gaat om middernacht in.
+firmar|ondertekenen|Por favor, ¿podría *firmar* este documento?|Zou u dit document willen ondertekenen?
+los gastos|de kosten|Debo recortar *los gastos* este mes.|Ik moet deze maand mijn uitgaven beperken.
+la factura|de rekening (gas, stroom)|No deberías haber pagado *la factura*.|Je had de rekening niet moeten betalen.|In een restaurant is het la cuenta.
+tener que|moeten|Vamos a *tener que* trabajar juntos.|We zullen moeten samenwerken.
+hay que|men moet, er moet|*Hay que* lavarlo.|Het moet gewassen worden.|Zonder persoon. Ideaal om een huisgenoot subtiel iets te laten weten.
 necesitar|nodig hebben|¿*Necesitas* ayuda?|Heb je hulp nodig?
-ayudar|helpen|¿Me *ayudas* con la maleta?|Help je me met de koffer?
+ayudar|helpen|Por favor, déjame *ayudar*.|Laat me alsjeblieft helpen.
 dejar|laten, lenen (aan iemand)|¿Me *dejas* un boli?|Mag ik een pen lenen?
-prestar|uitlenen|Te *presto* mi paraguas.|Ik leen je mijn paraplu.
-la toalla|de handdoek|¿Hay *toallas* limpias?|Zijn er schone handdoeken?
-la sábana|het laken|Voy a cambiar las *sábanas*.|Ik ga de lakens verschonen.
-el jabón|de zeep|Se ha acabado el *jabón*.|De zeep is op.
+prestar|uitlenen|¡*Prestar* dinero cuesta dinero!|Geld uitlenen kost geld!
+la toalla|de handdoek|*La toalla* está seca.|De handdoek is droog.
+la sábana|het laken|Dobla *la sábana*.|Vouw het laken op.
+el jabón|de zeep|*El jabón* me irritó los ojos.|De zeep irriteerde mijn ogen.
 el papel higiénico|het wc-papier|No queda *papel higiénico*.|Er is geen wc-papier meer.|De zin die je pas leert als het te laat is.
 ` });

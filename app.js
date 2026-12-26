@@ -10,11 +10,13 @@ const ALLE = [];
 WIJKEN.forEach((w, wi) => { w.ids = []; w.w.trim().split('\n').forEach((r) => { const [es, nl, zin, vert, noot] = r.split('|'), vormen = es.split(';'); w.ids.push(ALLE.length); ALLE.push({ i: ALLE.length, id: vormen[0], es: vormen[0], ook: vormen.slice(1), nl, zin, vert, noot, w: wi }); }); });
 const OPID = Object.fromEntries(ALLE.map((x) => [x.id, x]));
 const zinKaal = (x) => x.zin.replace(/\*/g, ''), zinHtml = (x) => esc(x.zin).replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
+/* Wat je hoort bij een woord: de ingesproken zin als die er is, anders het losse woord met de computerstem. */
+const opname = (x) => Geluid.heeft(zinKaal(x)), klank = (x) => (opname(x) ? zinKaal(x) : x.es);
 const zinDoel = (x) => [...x.zin.matchAll(/\*([^*]+)\*/g)].map((m) => m[1]).join(' ');
 
 /* ---------- Opslag ---------- */
 const SLEUTEL = 'vale1';
-const LEEG = { v: 1, klaar: false, naam: '', dier: 'flamingo', wijk: 0, perDag: 12, w: {}, dag: null, reeks: 0, laatste: 0, siesta: 1, pes: 0, bezit: [], aan: [], truc: {}, gesp: {}, baas: {}, hist: {}, rec: { regen: 0, paren: 0 }, kopie: 0, inst: { muziek: true, spoor: 'fiesta', vol: 55, sfx: true, tempo: 0.9, stem: '', luister: true } };
+const LEEG = { v: 1, klaar: false, naam: '', dier: 'flamingo', wijk: 0, perDag: 12, w: {}, dag: null, reeks: 0, laatste: 0, siesta: 1, pes: 0, bezit: [], aan: [], truc: {}, gesp: {}, baas: {}, ex: {}, hist: {}, rec: { regen: 0, paren: 0 }, kopie: 0, inst: { muziek: true, spoor: 'fiesta', vol: 55, sfx: true, tempo: 0.9, stem: '', luister: true } };
 let S = lees();
 function lees() { try { const o = JSON.parse(localStorage.getItem(SLEUTEL)); if (o && o.v === 1) return { ...structuredClone(LEEG), ...o, inst: { ...LEEG.inst, ...o.inst }, rec: { ...LEEG.rec, ...o.rec } }; } catch {} return structuredClone(LEEG); }
 let opslagFout = false;
@@ -34,7 +36,7 @@ function beoordeel(x, goed, hulp, modus) {
   else { w.f++; w.b = Math.max(1, w.b - 2); w.d = t + 1; }
 }
 
-let zinVanDeDag = null;
+let zinVanDeDag = null, klaargezet = 0;
 /* ---------- De dag ---------- */
 function plan() {
   const t = vandaag();
@@ -109,6 +111,7 @@ function vVandaag() {
     nieuw: ['Nieuwe woorden', d.nieuw.length ? `${d.nieuw.length} uit ${WIJKEN[OPID[d.nieuw[0]].w].naam}${d.minder ? ', iets minder omdat er veel te herhalen is' : ''}` : 'Vandaag alleen herhalen'],
     scene: [d.scene.s === 'gesprek' ? 'Gesprek' : 'Grammaticatruc', sc.t], toets: ['Overhoring', 'Alles van vandaag, uit je hoofd']
   };
+  if (klaargezet !== d.t && S.inst.luister) { klaargezet = d.t; setTimeout(() => Geluid.vooraf([...d.nieuw.map((i) => OPID[i]), ...teDoen().slice(0, MAXHER)].map(zinKaal)), 1500); }
   const kl = { herhaal: 'cyaan', nieuw: 'roze', scene: 'geel', toets: 'limoen' }, D = DICHOS[d.t % DICHOS.length];
   return `<section class="nacht"><div class="kopregel"><span class="munt" title="Pesetas">${S.pes} ptas</span><span class="reeks ${S.laatste === d.t ? 'aan' : ''}">${ico('maan')} ${mv(S.reeks, 'nacht', 'nachten')}</span>${muziekKnop()}</div>
     ${neon(uur >= 5 && uur < 14 ? 'Buenos días' : uur >= 14 && uur < 20 ? 'Buenas tardes' : 'Buenas noches', { kleur: [K.roze, K.cyaan], tag: 'h1', klas: 'groot flikker' })}
@@ -130,6 +133,7 @@ let filter = 'alles', zoek = '', toonN = 40;
 function vWoorden() {
   return `<section class="wkop"><div class="kopregel">${neon('Palabras', { kleur: K.limoen, tag: 'h1', klas: 'middel' })}${muziekKnop()}</div>
     <div class="twee"><button class="blok roze" data-a="overhoorkeuze"><b>Overhoor mij</b><span>Kies zelf wat en hoe</span></button><button class="blok cyaan" data-a="radio"><b>Radio</b><span>Luisteren met je handen vrij</span></button></div>
+    <button class="blok geel breed" data-a="examenkeuze"><b>Proefexamen</b><span>Luisteren, reageren, grammatica en woorden, op A1, A2 of B1</span></button>
     <label class="zoek">${ico('zoek')}<input id="zoek" type="search" placeholder="Zoek in ${ALLE.length} woorden" value="${esc(zoek)}" autocomplete="off" autocapitalize="off"></label>
     <div class="chips">${[['alles', 'Alles'], ['gezien', 'Geleerd'], ['lastig', 'Lastig'], ['gekend', 'Gekend']].map(([k, t]) => `<button data-a="filter" data-v="${k}" aria-pressed="${filter === k}">${t}</button>`).join('')}</div></section><div id="lijst">${lijst()}</div>`;
 }
@@ -155,6 +159,8 @@ function vIk() {
       <label class="vink">Geluidjes bij antwoorden<input type="checkbox" data-i="sfx" ${i.sfx ? 'checked' : ''}></label><label class="vink">Luisteroefeningen<input type="checkbox" data-i="luister" ${i.luister ? 'checked' : ''}></label>
       <label>Snelheid van de stem<select data-i="tempo">${[[0.75, 'Rustig'], [0.9, 'Normaal'], [1.05, 'Zoals in de bar']].map(([v, n]) => `<option value="${v}" ${v === i.tempo ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       ${st.length ? `<label>Spaanse stem<select data-i="stem">${st.map((v) => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === (i.stem || st[0].voiceURI) ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label><button class="knop rand" data-a="zeg" data-t="Vale, vale. ¿Nos tomamos algo en la plaza?">${ico('geluid')} Hoor de stem</button>` : `<p class="waarsch">Er staat geen Spaanse stem (Spanje) op dit toestel. Luisteroefeningen worden overgeslagen. Je kunt een stem toevoegen in de instellingen van je telefoon, onder spraak of toegankelijkheid. Kies Spaans (Spanje).</p>`}</section>
+    <section class="deel"><h2>De stem</h2><p>De meeste zinnen zijn ingesproken door <a href="https://tatoeba.org/en/user/profile/arh" target="_blank" rel="noopener">arh</a>, moedertaalspreker uit Spanje, via Tatoeba (<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/deed.nl" target="_blank" rel="noopener">CC BY-NC-ND 3.0</a>, onbewerkt). Waar geen opname is, hoor je de stem van je toestel. Er staat dan “computerstem” bij.</p><button class="knop rand" data-a="offline">Alle opnames bewaren voor zonder internet (14 MB)</button></section>
+    <section class="deel"><h2>Deel de app</h2><p>Leert iemand anders ook Spaans? Diegene begint met een eigen, lege stad.</p><button class="knop rand" data-a="deelapp">Link delen</button></section>
     <section class="deel"><h2>Je voortgang bewaren</h2><p>Alles staat alleen op dit toestel. Maak af en toe een kopie, zeker als je van telefoon wisselt.</p><div class="rij"><button class="knop rand" data-a="kopie">Kopie maken</button><button class="knop rand" data-a="terugzet">Kopie terugzetten</button></div><input type="file" id="bestand" accept=".json,application/json" hidden><button class="tekstknop" data-a="wis">Alles wissen en opnieuw beginnen</button></section>`;
 }
 
@@ -185,40 +191,44 @@ function niveautest() {
 
 /* ---------- Sessie: één oefening tegelijk ---------- */
 function sessie(o) { Z = { i: 0, goed: 0, fout: 0, reeks: 0, blok: 0, ...o }; laag.innerHTML = ''; tabs.hidden = true; document.body.className = 'les' + (o.baas != null ? ' baas' : ''); scrollTo(0, 0); oef(); }
-const luisterKan = () => S.inst.luister && Geluid.kanPraten();
-function vormVoor(b) { const v = ['kies', 'typ', 'dictee', 'gat', 'typ', 'dictee', 'gat', 'typ'][b]; return v === 'dictee' && !luisterKan() ? 'gat' : v; }
+const luisterKan = (x) => S.inst.luister && (Geluid.kanPraten() || (x ? opname(x) : true));
+function vormVoor(b, x) { const v = ['kies', 'typ', 'dictee', 'gat', 'typ', 'dictee', 'gat', 'typ'][b]; return v === 'dictee' && !luisterKan(x) ? 'gat' : v; }
 const enkel = (nl) => nl.replace(/ \([^)]*\)/g, '');
 function oef() {
   const it = Z.items[Z.i]; Z.vast = false; Z.poging = 0; Z.hulp = false; Z.na = null; if (opruimen) { opruimen(); opruimen = null; }
-  Geluid.zwijg(); if (['dictee', 'hoor'].includes(it.s)) Geluid.demp(true);
+  Geluid.zwijg(); if (['dictee', 'hoor', 'meer', 'zin'].includes(it.s)) Geluid.demp(true);
   const pct = Math.round(Z.i / Z.items.length * 100), rest = Z.items.length - Z.i;
   app.innerHTML = `<header class="leskop"><button class="rond" data-a="stop" aria-label="Stoppen">${ico('x')}</button>${Z.baas != null ? '' : `<div class="voort" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`}${muziekKnop()}</header>
     ${Z.baas != null ? `<div class="baasbalk"><div class="bkop">${kop(BAZEN[Z.baas][1])}</div><div><b>${BAZEN[Z.baas][0]}</b><div class="hp">${Array.from({ length: Z.max }, (_, i) => `<i class="${i < rest ? 'aan' : ''}"></i>`).join('')}</div><p>${esc(Z.kreet || BAZEN[Z.baas][2])}</p></div></div>` : ''}
-    <section class="oef o-${it.s}">${it.her ? '<p class="her">Nog een keer</p>' : ''}${OEF[it.s](it)}</section><div id="voet"></div>`;
+    <section class="oef o-${it.s} ${it.test ? 'ex' : ''}">${it.deel ? `<p class="her deelnaam">${it.deel}</p>` : ''}${it.her ? '<p class="her">Nog een keer</p>' : ''}${OEF[it.s](it)}</section><div id="voet"></div>`;
   const inp = $('#inv'); if (inp && matchMedia('(pointer:fine)').matches) inp.focus();
-  if (it.s === 'kaart' || it.s === 'dictee' || it.s === 'hoor') Geluid.zeg(it.x.es, { houStil: it.s !== 'kaart' });
-  if (it.s === 'gesprek' && it.st.n) Geluid.zeg(it.st.n[0]);
+  if (it.s === 'kaart' || it.s === 'dictee' || it.s === 'hoor') Geluid.zeg(klank(it.x), { houStil: it.s !== 'kaart' });
+  if (['meer', 'zin'].includes(it.s)) Geluid.zeg(zinKaal(it.x), { houStil: true });
+  if (it.s === 'gesprek' && it.st.n && !it.test) Geluid.zeg(it.st.n[0]);
 }
-const hoor = (t, groot) => `<span class="hoor ${groot ? 'groot' : ''}"><button data-a="zeg" data-t="${esc(t)}" aria-label="Luister">${ico('geluid')}</button><button data-a="zeg" data-t="${esc(t)}" data-traag="1" class="traag">langzaam</button></span>`;
+const hoor = (t, groot) => `<span class="hoor ${groot ? 'groot' : ''}"><button data-a="zeg" data-t="${esc(t)}" aria-label="Luister">${ico('geluid')}</button><button data-a="zeg" data-t="${esc(t)}" data-traag="1" class="traag">langzaam</button>${Geluid.heeft(t) ? '' : '<small>computerstem</small>'}</span>`;
 const invoer = (ph, taal = 'es') => `<form data-f="typ"><input id="inv" lang="${taal}" placeholder="${ph}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><div class="tekens">${[...'áéíóúñü¿¡'].map((c) => `<button type="button" data-a="teken" data-v="${c}">${c}</button>`).join('')}</div><p class="bijna" aria-live="polite"></p><div class="rij"><button type="button" class="knop rand" data-a="hint">Hint</button><button class="knop vol">Kijk na</button></div></form>`;
 /* Foute opties: zelfde soort woord, uit dezelfde wijk als het kan. */
 function opties(x, sleutel, n = 3) {
   const lid = (y) => (/^(el|la|los|las) /.test(y.es) ? 1 : /(ar|er|ir|arse|erse|irse)$/.test(y.es) ? 2 : 3), uit = [], ik = new Set(enkel(x.nl).split(', '));
   const kan = [...schud(ALLE.filter((y) => y.w === x.w && lid(y) === lid(x))), ...schud(ALLE.filter((y) => lid(y) === lid(x))), ...schud(ALLE)];
-  for (const y of kan) { if (uit.length === n) break; if (y === x || uit.includes(y) || enkel(y.nl).split(', ').some((d) => ik.has(d)) || uit.some((u) => u[sleutel] === y[sleutel])) continue; uit.push(y); }
+  for (const y of kan) { if (uit.length === n) break; if (y === x || uit.includes(y) || (opname(x) && ` ${norm(zinKaal(x))} `.includes(` ${zonderLid(norm(y.es))} `)) || enkel(y.nl).split(', ').some((d) => ik.has(d)) || uit.some((u) => u[sleutel] === y[sleutel])) continue; uit.push(y); }
   return uit;
 }
 const OEF = {
-  kaart: ({ x }) => `<div class="kaart" style="--ac:${GEVEL[x.w][1]}">${x.es.length < 22 ? neon(x.es.replace(' + ', ' '), { kleur: GEVEL[x.w][1], klas: x.es.length > 11 ? 'middel' : 'groot' }) : `<p class="lang">${esc(x.es)}</p>`}<p class="escht" lang="es">${esc(x.es)}${x.ook.length ? ` <small>ook: ${esc(x.ook.join(', '))}</small>` : ''}</p><p class="nl">${esc(x.nl)}</p>${hoor(x.es, 1)}</div>
-    <div class="voorb"><p lang="es">${zinHtml(x)} <button class="mini" data-a="zeg" data-t="${esc(zinKaal(x))}" aria-label="Luister naar de zin">${ico('geluid')}</button></p><p>${esc(x.vert)}</p></div>${x.noot ? `<p class="noot">${esc(x.noot)}</p>` : ''}
-    <button class="knop rand" data-a="neemop" data-t="${esc(x.es)}">${ico('mic')} <span>Zeg het na en hoor jezelf</span></button>
+  kaart: ({ x }) => `<div class="kaart" style="--ac:${GEVEL[x.w][1]}">${x.es.length < 22 ? neon(x.es.replace(' + ', ' '), { kleur: GEVEL[x.w][1], klas: x.es.length > 11 ? 'middel' : 'groot' }) : `<p class="lang">${esc(x.es)}</p>`}<p class="escht" lang="es">${esc(x.es)}${x.ook.length ? ` <small>ook: ${esc(x.ook.join(', '))}</small>` : ''}</p><p class="nl">${esc(x.nl)}</p>${opname(x) ? '' : hoor(x.es, 1)}</div>
+    <div class="voorb"><p lang="es">${zinHtml(x)}</p><p>${esc(x.vert)}</p>${opname(x) ? hoor(zinKaal(x), 1) : ''}</div>${x.noot ? `<p class="noot">${esc(x.noot)}</p>` : ''}
+    <button class="knop rand" data-a="neemop" data-t="${esc(klank(x))}">${ico('mic')} <span>Zeg het na en hoor jezelf</span></button>
     <div class="onder"><button class="tekstknop" data-a="kenal">Ken ik al</button><button class="knop vol" data-a="kaartklaar">Onthouden</button></div>`,
-  kies: (it) => { const { x } = it; it.op = it.op || schud([x, ...opties(x, 'nl')]); return `<h1 class="vraag">Wat betekent dit?</h1><p class="groot-es" lang="es">${esc(x.es)}</p>${it.test ? '' : hoor(x.es)}<div class="keuzes">${it.op.map((y, i) => `<button data-a="kies" data-v="${i}">${esc(y.nl)}</button>`).join('')}</div>${it.test ? '<button class="tekstknop" data-a="weetniet">Weet ik niet</button>' : ''}`; },
-  hoor: (it) => { const { x } = it; it.op = it.op || schud([x, ...opties(x, 'nl')]); return `<h1 class="vraag">Wat hoor je?</h1>${hoor(x.es, 1)}<div class="keuzes">${it.op.map((y, i) => `<button data-a="kies" data-v="${i}">${esc(y.nl)}</button>`).join('')}</div>`; },
+  kies: (it) => { const { x } = it; it.op = it.op || schud([x, ...opties(x, 'nl')]); return `<h1 class="vraag">Wat betekent dit?</h1><p class="groot-es" lang="es">${esc(x.es)}</p>${it.test ? '' : hoor(klank(x))}<div class="keuzes">${it.op.map((y, i) => `<button data-a="kies" data-v="${i}">${esc(y.nl)}</button>`).join('')}</div>${it.test ? '<button class="tekstknop" data-a="weetniet">Weet ik niet</button>' : ''}`; },
+  hoor: (it) => { const { x } = it; it.op = it.op || schud([x, ...opties(x, 'nl')]); return `<h1 class="vraag">${opname(x) ? 'Welk woord zit in deze zin?' : 'Wat hoor je?'}</h1>${hoor(klank(x), 1)}<div class="keuzes">${it.op.map((y, i) => `<button data-a="kies" data-v="${i}">${esc(y.nl)}</button>`).join('')}</div>`; },
   letters: (it) => { const doel = norm(it.x.es); it.let = it.let || schud([...doel.replace(/ /g, '')]); it.leg = []; return `<h1 class="vraag">Zet de lampen op volgorde</h1><p class="groot-nl">${esc(it.x.nl)}</p><p class="leg" aria-live="polite">${doel.split(' ').map((w) => `<span>${'<b></b>'.repeat(w.length)}</span>`).join('')}</p><div class="letters">${it.let.map((c, i) => `<button data-a="letter" data-v="${i}">${c}</button>`).join('')}</div><button class="tekstknop" data-a="letterweg">Laatste letter terug</button>`; },
   typ: ({ x }) => `<h1 class="vraag">Hoe zeg je dit in het Spaans?</h1><p class="groot-nl">${esc(x.nl)}</p>${invoer('Typ het Spaans')}`,
-  dictee: ({ x }) => `<h1 class="vraag">Typ wat je hoort</h1>${hoor(x.es, 1)}${invoer('Typ het Spaans')}<button class="tekstknop" data-a="nietluister">Ik kan nu niet luisteren</button>`,
+  dictee: ({ x }) => `<h1 class="vraag">${opname(x) ? 'Typ wat je op de streep hoort' : 'Typ wat je hoort'}</h1>${hoor(klank(x), 1)}${opname(x) ? `<p class="gatzin" lang="es">${esc(x.zin).replace(/\*[^*]+\*/g, '<u></u>')}</p>` : ''}${invoer('Typ het Spaans')}<button class="tekstknop" data-a="nietluister">Ik kan nu niet luisteren</button>`,
   gat: ({ x }) => `<h1 class="vraag">Maak de zin af</h1><p class="gatzin" lang="es">${esc(x.zin).replace(/\*[^*]+\*/g, '<u></u>')}</p><p class="vert">${esc(x.vert)}</p><p class="uitleg">Het gaat om: ${esc(x.nl)}</p>${invoer('Typ wat ontbreekt')}`,
+  /* Meerdere antwoorden goed: woorden uit de zin herkennen. */
+  meer: (it) => { if (!it.mop) { const w = (y) => [...new Set(norm(zinKaal(y)).split(' '))].filter((q) => q.length > 3), hier = w(it.x), al = new Set(norm(zinKaal(it.x)).split(' ').map(kaal)); it.mgoed = schud(hier).slice(0, 3); const nep = []; for (const y of schud(ALLE.filter((q) => q.w === it.x.w && q !== it.x))) { const n = schud(w(y)).find((q) => !al.has(kaal(q)) && !nep.includes(q)); if (n) nep.push(n); if (nep.length === 6 - it.mgoed.length) break; } it.mop = schud([...it.mgoed, ...nep]); } return `<h1 class="vraag">Welke woorden hoor je? Kies ze allemaal.</h1>${hoor(zinKaal(it.x), 1)}<div class="keuzes meer">${it.mop.map((c, i) => `<button data-a="meerkies" data-v="${i}" aria-pressed="false" lang="es">${esc(c)}</button>`).join('')}</div><button class="knop vol" data-a="meerklaar">Kijk na</button>`; },
+  zin: (it) => { it.op = it.op || schud([it.x, ...schud(ALLE.filter((y) => y !== it.x && WIJKEN[y.w].niveau === WIJKEN[it.x.w].niveau && opname(y) && Math.abs(y.vert.length - it.x.vert.length) < 14 && y.vert !== it.x.vert)).slice(0, 2)]); return `<h1 class="vraag">Wat zegt de spreker?</h1>${hoor(zinKaal(it.x), 1)}<div class="keuzes">${it.op.map((y, i) => `<button data-a="kies" data-v="${i}">${esc(y.vert)}</button>`).join('')}</div>`; },
   bouw: (it) => { const goed = it.es.replace(/[¿?¡!.,;:—]/g, '').split(/\s+/); it.doel = goed; it.let = it.let || schud([...goed, ...(it.extra || [])]); it.leg = []; return `${it.kopje || '<h1 class="vraag">Bouw de zin</h1>'}<p class="groot-nl zin">${esc(it.nl)}</p><p class="leg woorden" aria-live="polite"></p><div class="letters woorden">${it.let.map((c, i) => `<button data-a="letter" data-v="${i}">${esc(c.toLowerCase())}</button>`).join('')}</div><button class="tekstknop" data-a="letterweg">Laatste woord terug</button>`; },
   truco: ({ g }) => `<h1>${esc(g.t)}</h1><p class="kern">${g.kern}</p><p class="tuitleg">${g.uitleg}</p>${g.vb.map((v) => `<div class="voorb"><p lang="es">${esc(v[0])} <button class="mini" data-a="zeg" data-t="${esc(v[0])}" aria-label="Luister">${ico('geluid')}</button></p><p>${esc(v[1])}</p></div>`).join('')}<div class="onder"><button class="knop vol" data-a="verder">Laat maar zien</button></div>`,
   vul: (it) => { it.op = it.op || schud(it.o.slice(1, 4)); return `<h1 class="vraag">Wat past hier?</h1><p class="gatzin" lang="es">${esc(it.o[0]).replace('___', '<u></u>')}</p><div class="keuzes">${it.op.map((y, i) => `<button data-a="kies" data-v="${i}" lang="es">${esc(y)}</button>`).join('')}</div>`; },
@@ -230,22 +240,23 @@ const OEF = {
     return `<div class="spreker">${kop(g.kop)}<div class="wolk"><b>${esc(g.wie)}</b><p lang="es">${esc(st.n[0])}</p>${hoor(st.n[0])}<button class="tekstknop vertaal" data-a="vertaal" data-t="${esc(st.n[1])}">Vertaal</button></div></div>${onder}`; },
   slot: ({ g }) => `<div class="scene">${kop(g.kop)}<h1>Gelukt</h1><p class="kern">${esc(g.slot)}</p><div class="onder"><button class="knop vol" data-a="verder">Klaar</button></div></div>`
 };
-const doelen = (it) => (it.s === 'gat' ? [zinDoel(it.x)] : it.s === 'gesprek' ? [it.st.t[0]] : [it.x.es, ...it.x.ook]);
+const inZin = (it) => it.s === 'gat' || (it.s === 'dictee' && opname(it.x));
+const doelen = (it) => (inZin(it) ? [zinDoel(it.x)] : it.s === 'gesprek' ? [it.st.t[0]] : [it.x.es, ...it.x.ook]);
 /* Resultaat tonen; pas bij Verder telt het mee, zodat "toch goed" kan. */
 function uitkomst(goed, o = {}) {
   if (Z.vast) return; Z.vast = true; const it = Z.items[Z.i], x = it.x; Z.na = { goed };
   if (it.test) { afronden(); return; }
   Geluid.sfx(goed ? 'goed' : 'fout'); $$('.oef button, .oef input').forEach((b) => { if (!b.closest('.hoor')) b.disabled = true; });
-  const juist = it.o ? it.o[0].replace('___', it.o[1]) : it.s === 'gesprek' ? (it.st.k ? it.st.k[0][0] : (it.st.b || it.st.t)[0]) : it.s === 'bouw' ? it.es : x.es;
-  const spreekt = it.s === 'gat' ? zinKaal(x) : juist;
-  $('#voet').innerHTML = `<div class="uitslagvak ${goed ? 'goed' : 'fout'}" role="status"><div class="udier">${dier(S.dier, goed ? 'blij' : 'sip', S.aan)}</div><div class="utekst"><b>${esc(zegt(goed ? 'goed' : 'fout'))}</b>${!goed || o.t ? `<p>${goed ? '' : it.s === 'gat' ? `Hier hoort: <strong lang="es">${esc(zinDoel(x))}</strong>` : `<strong lang="es">${esc(juist)}</strong>`}${o.t ? `${goed ? '' : '<br>'}${esc(o.t)}${goed && x && it.s !== 'gat' ? `: <strong lang="es">${esc(x.es)}</strong>` : '.'}` : ''}</p>` : ''}${x && !['bouw', 'gat'].includes(it.s) ? `<p class="uz" lang="es">${zinHtml(x)}</p><p class="uv">${esc(x.nl)}. ${esc(x.vert)}</p>` : it.s === 'gat' ? `<p class="uz" lang="es">${zinHtml(x)}</p>` : it.o ? `<p>${esc(it.o[4])}</p>` : ''}${hoor(spreekt)}</div>
+  const juist = it.o ? it.o[0].replace('___', it.o[1]) : it.s === 'gesprek' ? (it.st.k ? it.st.k[0][0] : (it.st.b || it.st.t)[0]) : it.s === 'bouw' ? it.es : it.s === 'meer' ? it.mgoed.join(', ') : x.es;
+  const spreekt = it.s === 'gat' || it.s === 'meer' ? zinKaal(x) : x && it.s !== 'bouw' ? klank(x) : juist;
+  $('#voet').innerHTML = `<div class="uitslagvak ${goed ? 'goed' : 'fout'}" role="status"><div class="udier">${dier(S.dier, goed ? 'blij' : 'sip', S.aan)}</div><div class="utekst"><b>${esc(zegt(goed ? 'goed' : 'fout'))}</b>${!goed || o.t ? `<p>${goed ? '' : inZin(it) ? `Hier hoort: <strong lang="es">${esc(zinDoel(x))}</strong>` : `<strong lang="es">${esc(juist)}</strong>`}${o.t ? `${goed ? '' : '<br>'}${esc(o.t)}${goed && x && !inZin(it) ? `: <strong lang="es">${esc(x.es)}</strong>` : '.'}` : ''}</p>` : ''}${x && !['bouw', 'gat'].includes(it.s) ? `<p class="uz" lang="es">${zinHtml(x)}</p><p class="uv">${esc(x.nl)}. ${esc(x.vert)}</p>` : it.s === 'gat' ? `<p class="uz" lang="es">${zinHtml(x)}</p>` : it.o ? `<p>${esc(it.o[4])}</p>` : ''}${!goed && x && x.noot && it.s !== 'meer' ? `<p class="uw">${esc(x.noot)}</p>` : ''}${hoor(spreekt)}</div>
     <div class="uk">${!goed && o.getypt && !o.leeg ? '<button class="tekstknop" data-a="tochgoed">Ik had het goed</button>' : ''}<button class="knop vol" data-a="verder">Verder</button></div></div>`;
-  $('#voet .vol').focus({ preventScroll: true }); if (luisterKan()) Geluid.zeg(spreekt);
+  $('#voet .vol').focus({ preventScroll: true }); if (S.inst.luister && (Geluid.heeft(spreekt) || Geluid.kanPraten())) Geluid.zeg(spreekt);
 }
 function afronden() {
   const it = Z.items[Z.i];
   if (Z.na) {
-    const { goed } = Z.na, her = it.her || 0; Z.na = null; goed ? (Z.goed++, Z.reeks++) : (Z.fout++, Z.reeks = 0);
+    const { goed } = Z.na, her = it.her || 0; it.uit = goed; Z.na = null; goed ? (Z.goed++, Z.reeks++) : (Z.fout++, Z.reeks = 0);
     if (Z.baas != null) Z.kreet = goed ? kies(['Au!', '¡Ay!', 'Dat was mijn beste jas.', 'Geluk.']) : kies(['Ha! Die blijft van mij.', '¡Ja, ja, ja!', 'Nog een keer proberen?']);
     if (!it.test) {
       if (it.srs && !her && it.x) beoordeel(it.x, goed, Z.hulp, it.srs);
@@ -270,15 +281,16 @@ function einde() {
 function deel(k) {
   const d = plan();
   if (k === 'herhaal') {
-    const L = teDoen().slice(0, Math.min(40, d.klaar.herhaal ? 40 : MAXHER - (d.her || 0))).map((x) => ({ s: vormVoor(stand(x).b), x, srs: 'herhaal' })), O = d.opfris.map((i) => OPID[i]).filter((x) => !stand(x)).map((x) => ({ s: 'typ', x, srs: 'opfris' }));
+    const L = teDoen().slice(0, Math.min(40, d.klaar.herhaal ? 40 : MAXHER - (d.her || 0))).map((x) => ({ s: vormVoor(stand(x).b, x), x, srs: 'herhaal' })), O = d.opfris.map((i) => OPID[i]).filter((x) => !stand(x)).map((x) => ({ s: 'typ', x, srs: 'opfris' }));
     if (!L.length && !O.length) return meld('Niets te herhalen. Je woorden branden nog.');
     return sessie({ titel: 'Herhalen', woorden: L.length, items: schud([...L, ...O]), klaar: (z) => klaarMet(k, z, !teDoen().length ? 'Al je lichten branden weer.' : (d.her || 0) + z.woorden >= MAXHER ? 'Genoeg voor vandaag. De rest komt de komende dagen.' : 'Er liggen er nog een paar. Dat mag nu of later.') });
   }
   if (k === 'nieuw') {
     const w = d.nieuw.map((i) => OPID[i]).filter((x) => !stand(x)); if (!w.length) { d.klaar.nieuw = true; bewaar(); return ga('vandaag'); }
     const items = []; for (let i = 0; i < w.length; i += 4) {
-      const g = w.slice(i, i + 4); g.forEach((x) => items.push({ s: 'kaart', x })); schud(g).forEach((x, n) => items.push({ s: n % 2 && luisterKan() ? 'hoor' : 'kies', x })); schud(g).forEach((x) => { const l = norm(x.es).replace(/ /g, '').length; items.push(l <= 14 ? { s: 'letters', x } : { s: 'typ', x }); });
+      const g = w.slice(i, i + 4); g.forEach((x) => items.push({ s: 'kaart', x })); schud(g).forEach((x, n) => items.push({ s: n % 2 && luisterKan(x) ? 'hoor' : 'kies', x })); schud(g).forEach((x) => { const l = norm(x.es).replace(/ /g, '').length; items.push(l <= 14 ? { s: 'letters', x } : { s: 'typ', x }); });
       schud(g).slice(0, 2).forEach((x) => { const n = zinKaal(x).split(' ').length; if (n >= 3 && n <= 8 && !zinKaal(x).includes('—')) items.push({ s: 'bouw', x, es: zinKaal(x), nl: x.vert }); });
+      const m = g.find((x) => S.inst.luister && opname(x) && norm(zinKaal(x)).split(' ').filter((q) => q.length > 3).length >= 2); if (m) items.push({ s: 'meer', x: m });
     }
     return sessie({ titel: 'Nieuw', items, klaar: (z) => { w.forEach((x) => { if (!stand(x)) S.w[x.id] = { b: 0, d: vandaag() + 1, f: 0, g: 0, n: vandaag() }; }); return klaarMet(k, z, `${mv(w.length, 'nieuw raam brandt', 'nieuwe ramen branden')} in de stad.`); } });
   }
@@ -332,7 +344,7 @@ function paren() {
   let ronde = 0, sel = null, over = 0, mis = 0; const t0 = Date.now(); tabs.hidden = true; document.body.className = 'les spel';
   const uniek = []; for (const x of L) if (!uniek.some((y) => enkel(y.nl) === enkel(x.nl))) uniek.push(x);
   const bouw = () => { const g = uniek.slice(ronde * 5, ronde * 5 + 5); over = g.length; sel = null; app.innerHTML = `<header class="leskop"><button class="rond" data-a="tab" data-v="stad" aria-label="Stoppen">${ico('x')}</button><b>Ronde ${ronde + 1} van 3</b><span></span></header><section class="paren"><div>${schud(g).map((x) => `<button data-p="${x.i}" data-k="es" lang="es">${esc(x.es)}</button>`).join('')}</div><div>${schud(g).map((x) => `<button data-p="${x.i}" data-k="nl">${esc(enkel(x.nl))}</button>`).join('')}</div></section>`;
-    $('.paren').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (!sel || sel.dataset.k === b.dataset.k) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); if (b.dataset.k === 'es' && luisterKan()) Geluid.zeg(ALLE[b.dataset.p].es); return; }
+    $('.paren').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (!sel || sel.dataset.k === b.dataset.k) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); if (b.dataset.k === 'es' && luisterKan() && Geluid.kanPraten()) Geluid.zeg(ALLE[b.dataset.p].es); return; }
       if (sel.dataset.p === b.dataset.p) { [sel, b].forEach((q) => { q.disabled = true; q.classList.remove('sel'); q.classList.add('raak'); }); Geluid.sfx('goed'); sel = null; if (!--over) { ronde++; setTimeout(() => { if (scherm !== 'stad' || !$('.paren')) return; if (ronde < 3 && uniek.length >= ronde * 5 + 5) bouw(); else stop(); }, 350); } }
       else { mis++; const s = sel; [s, b].forEach((q) => { q.classList.remove('sel'); q.classList.add('mis'); setTimeout(() => q.classList.remove('mis'), 350); }); Geluid.sfx('fout'); sel = null; } }; };
   const stop = () => { const sec = Math.round((Date.now() - t0) / 1000) + mis * 2, rec = !S.rec.paren || sec < S.rec.paren; if (rec) S.rec.paren = sec; Z = { goed: 0, fout: 0, terug: 'stad', munten: 8, eindtekst: `${sec} seconden${mis ? `, met ${mis} keer mis (elk 2 seconden straf)` : ''}. ${rec ? 'Een nieuw record.' : `Je record is ${S.rec.paren}.`}` }; S.pes += 8; einde(); };
@@ -348,16 +360,15 @@ function overhoorVel() {
     ${L.length ? `<button class="knop vol" data-a="overhoor">Begin met ${Math.min(O.n, L.length)}</button>` : '<p class="leeg">Hier zitten nog geen woorden in. Kies een andere groep of begin bij Vandaag.</p>'}`);
 }
 const bron = (w) => ({ gezien, lastig, vandaag: () => gezien().filter((x) => stand(x).n === vandaag()), week: () => gezien().filter((x) => stand(x).n > vandaag() - 7) }[w]());
-function overhoor() { const v = ['typ', 'kies', 'gat', ...(luisterKan() ? ['dictee'] : [])]; sessie({ terug: 'woorden', items: schud(bron(O.wat)).slice(0, O.n).map((x, i) => ({ s: O.hoe === 'mix' ? v[i % v.length] : O.hoe, x, srs: 'vrij' })) }); }
+function overhoor() { const v = ['typ', 'kies', 'gat', ...(luisterKan() ? ['dictee'] : [])], k = (x, s) => (s === 'dictee' && !luisterKan(x) ? 'gat' : s); sessie({ terug: 'woorden', items: schud(bron(O.wat)).slice(0, O.n).map((x, i) => ({ s: k(x, O.hoe === 'mix' ? v[i % v.length] : O.hoe), x, srs: 'vrij' })) }); }
 function radio() {
-  if (!Geluid.kanPraten()) return meld('Voor de radio is een Spaanse stem op je toestel nodig. Kijk bij Ik, onder Instellingen.');
-  let L = [...teDoen(), ...schud(gezien())]; L = [...new Set(L)].slice(0, 40); if (!L.length) L = volgende(20).map((i) => OPID[i]);
+  let L = [...teDoen(), ...schud(gezien())]; L = [...new Set(L)].slice(0, 40); if (!L.length) L = volgende(20).map((i) => OPID[i]); if (!Geluid.kanPraten()) L = L.filter(opname); if (!L.length) return meld('Van deze woorden is geen opname. Leer er eerst een paar bij.');
   let i = 0, speelt = true, t, ronde = 0; tabs.hidden = true; document.body.className = 'les radio';
   const wacht = (ms, r, f) => { clearTimeout(t); t = setTimeout(() => { if (r === ronde && speelt) f(); }, ms); };
   const speel = () => { const x = L[i % L.length], r = ++ronde; clearTimeout(t);
-    app.innerHTML = `<header class="leskop"><button class="rond" data-a="tab" data-v="woorden" aria-label="Stoppen">${ico('x')}</button><b>Radio ¡Vale!</b><span></span></header><section class="rad"><div class="antenne"><i></i><i></i><i></i>${dier(S.dier, 'slaap', ['koptelefoon'])}</div>${x.es.length < 18 ? neon(x.es.replace(' + ', ' '), { kleur: GEVEL[x.w][1], klas: 'middel' }) : ''}<p class="groot-es" lang="es">${esc(x.es)}</p><p class="groot-nl later">${esc(x.nl)}</p><p class="rz later" lang="es">${zinHtml(x)}</p><div class="rij"><button class="rond xl" data-r="pauze" aria-label="${speelt ? 'Pauze' : 'Speel'}">${ico(speelt ? 'pauze' : 'speel')}</button><button class="rond xl" data-r="volgende" aria-label="Volgende">${ico('volgende')}</button></div><p class="uitleg">Je hoort het Spaans. Zeg in de stilte wat het betekent.</p></section>`;
+    app.innerHTML = `<header class="leskop"><button class="rond" data-a="tab" data-v="woorden" aria-label="Stoppen">${ico('x')}</button><b>Radio ¡Vale!</b><span></span></header><section class="rad"><div class="antenne"><i></i><i></i><i></i>${dier(S.dier, 'slaap', ['koptelefoon'])}</div>${x.es.length < 18 ? neon(x.es.replace(' + ', ' '), { kleur: GEVEL[x.w][1], klas: 'middel' }) : ''}<p class="groot-es" lang="es">${esc(x.es)}</p><p class="rz ${opname(x) ? '' : 'later'}" lang="es">${zinHtml(x)}</p><p class="groot-nl later">${esc(x.nl)}</p><div class="rij"><button class="rond xl" data-r="pauze" aria-label="${speelt ? 'Pauze' : 'Speel'}">${ico(speelt ? 'pauze' : 'speel')}</button><button class="rond xl" data-r="volgende" aria-label="Volgende">${ico('volgende')}</button></div><p class="uitleg">Je hoort het Spaans. Zeg in de stilte wat het betekent.</p></section>`;
     if (!speelt) return;
-    Geluid.zeg(x.es, { klaar: () => wacht(2600, r, () => { $$('.later').forEach((e) => e.classList.remove('later')); Geluid.zeg(enkel(x.nl), { taal: 'nl-NL', klaar: () => wacht(500, r, () => Geluid.zeg(zinKaal(x), { klaar: () => wacht(1800, r, () => { i++; speel(); }) })) }); }) }); };
+    Geluid.zeg(klank(x), { klaar: () => wacht(2600, r, () => { $$('.later').forEach((e) => e.classList.remove('later')); Geluid.zeg(enkel(x.nl), { taal: 'nl-NL', klaar: () => wacht(500, r, () => Geluid.zeg(zinKaal(x), { klaar: () => wacht(1800, r, () => { i++; speel(); }) })) }); }) }); };
   app.onclick = (e) => { const b = e.target.closest('[data-r]'); if (!b || !$('.rad')) return; if (b.dataset.r === 'pauze') { speelt = !speelt; if (!speelt) Geluid.zwijg(); } else i++; speel(); };
   opruimen = () => { speelt = false; ronde++; clearTimeout(t); app.onclick = null; Geluid.zwijg(); }; speel();
 }
@@ -369,7 +380,7 @@ function dicht() { laag.innerHTML = ''; document.body.classList.remove('vast'); 
 let mt; function meld(h) { const m = $('#meld'); m.innerHTML = h; m.classList.add('aan'); clearTimeout(mt); mt = setTimeout(() => m.classList.remove('aan'), 3400); }
 function woordVel(x) {
   const w = stand(x), t = vandaag();
-  vel(`${x.es.length < 22 ? neon(x.es.replace(' + ', ' '), { kleur: GEVEL[x.w][1], klas: 'middel' }) : ''}<p class="groot-es" lang="es">${esc(x.es)}</p>${x.ook.length ? `<p class="uitleg">Ook goed: ${esc(x.ook.join(', '))}</p>` : ''}<p class="groot-nl">${esc(x.nl)}</p>${hoor(x.es)}<div class="voorb"><p lang="es">${zinHtml(x)} <button class="mini" data-a="zeg" data-t="${esc(zinKaal(x))}" aria-label="Luister naar de zin">${ico('geluid')}</button></p><p>${esc(x.vert)}</p></div>${x.noot ? `<p class="noot">${esc(x.noot)}</p>` : ''}
+  vel(`${x.es.length < 22 ? neon(x.es.replace(' + ', ' '), { kleur: GEVEL[x.w][1], klas: 'middel' }) : ''}<p class="groot-es" lang="es">${esc(x.es)}</p>${x.ook.length ? `<p class="uitleg">Ook goed: ${esc(x.ook.join(', '))}</p>` : ''}<p class="groot-nl">${esc(x.nl)}</p><div class="voorb"><p lang="es">${zinHtml(x)}</p><p>${esc(x.vert)}</p></div>${hoor(klank(x))}${x.noot ? `<p class="noot">${esc(x.noot)}</p>` : ''}
     <p class="uitleg">${w ? `${LICHT[w.b]}. ${w.g} keer goed, ${w.f} keer fout. Komt terug ${w.d <= t ? 'vandaag' : w.d === t + 1 ? 'morgen' : `over ${w.d - t} dagen`}.` : `Nog niet geleerd. Staat in ${WIJKEN[x.w].naam}.`}</p><div class="rij">${w ? `<button class="knop rand" data-a="vaker" data-v="${x.i}">Morgen weer oefenen</button>` : ''}<button class="knop rand" data-a="alkend" data-v="${x.i}">Deze ken ik al</button></div>`);
 }
 
@@ -377,7 +388,7 @@ function woordVel(x) {
 const DOE = {
   tab: (v) => { if (opruimen) { opruimen(); opruimen = null; } Geluid.zwijg(); ga(v); },
   muziek: (v, b) => { S.inst.muziek = !S.inst.muziek; bewaar(); Geluid.muziek(S.inst.muziek ? S.inst.spoor : null); $$('[data-a=muziek]').forEach((k) => k.setAttribute('aria-pressed', S.inst.muziek)); },
-  zeg: (v, b) => { if (!Geluid.kanPraten()) meld('Dit toestel heeft geen Spaanse stem uit Spanje. Het kan anders klinken.'); Geluid.zeg(b.dataset.t, { traag: !!b.dataset.traag, houStil: !!b.closest('.o-dictee,.o-hoor') }); },
+  zeg: (v, b) => { if (!Geluid.heeft(b.dataset.t) && !Geluid.kanPraten()) meld('Dit toestel heeft geen Spaanse stem uit Spanje. Het kan anders klinken.'); Geluid.zeg(b.dataset.t, { traag: !!b.dataset.traag, houStil: !!b.closest('.o-dictee,.o-hoor,.o-meer,.o-zin') }); },
   deel, extra: () => { const d = plan(), n = volgende(5, d.nieuw); if (!n.length) return meld('Je hebt alle woorden al geleerd.'); d.nieuw = n; d.klaar.nieuw = d.klaar.toets = false; bewaar(); deel('nieuw'); },
   wijk: (v) => wijkVel(+v), spring: (v) => { S.wijk = +v; const d = plan(); if (!d.klaar.nieuw) d.nieuw = volgende(d.nieuw.length || S.perDag); if (!d.klaar.scene) d.scene = kiesScene(d.t); d.opfris = opfris(); bewaar(); dicht(); teken(); meld(`Nieuwe woorden komen nu uit ${WIJKEN[S.wijk].naam}`); },
   scene: (v, b) => { const d = plan(), sc = { s: b.dataset.s, id: v }; speelScene(sc, (z) => { if (d.scene.id === v && !d.klaar.scene) klaarMet('scene', z); z.terug = 'stad'; return true; }); },
@@ -386,11 +397,13 @@ const DOE = {
   woord: (v) => woordVel(ALLE[v]), dicht, vaker: (v) => { const w = stand(ALLE[v]); w.b = Math.min(w.b, 1); w.d = vandaag() + 1; bewaar(); dicht(); meld('Morgen zie je hem weer.'); },
   alkend: (v) => { const x = ALLE[v], t = vandaag(); S.w[x.id] = { f: 0, g: 0, n: t, ...stand(x), b: 4, d: t + 16 }; bewaar(); dicht(); teken(); meld('Over zestien dagen controleer ik het even.'); },
   /* tijdens een les */
-  stop: () => { if (Z.test) { Z = null; S.klaar = false; return teken(); } if (Z.goed + Z.fout < 1 && !Z.na) return DOE.stopecht(); vel(`<h2>Stoppen?</h2><p>${Z.nieuwstop || 'Wat je al goed had, is bewaard. Dit onderdeel begint straks opnieuw.'}</p><button class="knop vol" data-a="dicht">Doorgaan</button><button class="knop rand" data-a="stopecht">Stoppen</button>`); },
+  stop: () => { if (Z.examen) return vel('<h2>Examen stoppen?</h2><p>Je antwoorden tellen dan niet mee. Je kunt het examen altijd opnieuw doen.</p><button class="knop vol" data-a="dicht">Doorgaan</button><button class="knop rand" data-a="stopecht">Stoppen</button>'); if (Z.test) { Z = null; S.klaar = false; return teken(); } if (Z.goed + Z.fout < 1 && !Z.na) return DOE.stopecht(); vel(`<h2>Stoppen?</h2><p>${Z.nieuwstop || 'Wat je al goed had, is bewaard. Dit onderdeel begint straks opnieuw.'}</p><button class="knop vol" data-a="dicht">Doorgaan</button><button class="knop rand" data-a="stopecht">Stoppen</button>`); },
   stopecht: () => { const t = Z.terug || scherm; if (Z.na) { const it = Z.items[Z.i]; if (it.srs && !it.her && it.x) beoordeel(it.x, Z.na.goed, Z.hulp, it.srs); tel(Z.na.goed); } bewaar(); dicht(); Geluid.zwijg(); ga(t === 'les' ? 'vandaag' : t); },
   kaartklaar: () => { Z.i++; scrollTo(0, 0); oef(); }, verder: () => { const it = Z.items[Z.i]; if (['truco', 'plek', 'slot'].includes(it.s) || Z.na) afronden(); },
   kenal: () => { const x = Z.items[Z.i].x; Z.items = Z.items.filter((q, n) => n <= Z.i || q.x !== x); Z.items.splice(Z.i + 1, 0, { s: 'typ', x, srs: 'opfris' }); Z.i++; oef(); },
   kies: (v, b) => { const it = Z.items[Z.i], k = it.op[v]; if (Z.vast) return; const goed = it.o ? k === it.o[1] : it.st ? k === it.st.k[0] : k === it.x; b.classList.add(goed ? 'raak' : 'mis'); if (!goed) $$('.keuzes button').forEach((q, i) => { const y = it.op[i]; if (it.o ? y === it.o[1] : it.st ? y === it.st.k[0] : y === it.x) q.classList.add('raak'); }); uitkomst(goed, it.st && !goed ? { t: k[2].replace(/\.$/, '') } : !goed && it.x && !it.test ? { t: `Jij koos de betekenis van ${k.es}` } : {}); },
+  meerkies: (v, b) => { if (!Z.vast) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); },
+  meerklaar: () => { const it = Z.items[Z.i]; if (Z.vast) return; const k = $$('.meer button'); if (!k.some((b) => b.getAttribute('aria-pressed') === 'true')) return meld('Kies minstens één woord.'); let goed = true; k.forEach((b, i) => { const j = it.mgoed.includes(it.mop[i]), a = b.getAttribute('aria-pressed') === 'true'; if (j !== a) goed = false; if (j) b.classList.add('raak'); else if (a) b.classList.add('mis'); }); uitkomst(goed); },
   weetniet: () => uitkomst(false),
   teken: (v) => { const i = $('#inv'), a = i.selectionStart ?? i.value.length; i.value = i.value.slice(0, a) + v + i.value.slice(i.selectionEnd ?? a); i.focus(); i.setSelectionRange(a + 1, a + 1); },
   hint: () => { const it = Z.items[Z.i], d = doelen(it)[0], i = $('#inv'); Z.hulp = (Z.hulp || 0) + 1; const n = Math.min(d.length, Z.hulp * 2 + (d.match(/^(el|la|los|las) /) || [''])[0].length); i.value = d.slice(0, n); i.focus(); $('.bijna').textContent = 'Met een hint telt het woord nog niet als onthouden.'; },
@@ -398,11 +411,13 @@ const DOE = {
   letter: (v, b) => { const it = Z.items[Z.i]; if (Z.vast) return; it.leg.push(+v); b.disabled = true; legUit(it); if (it.leg.length === legDoel(it).length) { const g = it.leg.map((q) => it.let[q].toLowerCase()).join(' ') === legDoel(it).join(' ').toLowerCase(); uitkomst(g); } },
   letterweg: () => { const it = Z.items[Z.i]; if (Z.vast || !it.leg.length) return; const q = it.leg.pop(); $$('.letters button')[q].disabled = false; legUit(it); },
   tochgoed: () => { Z.na.goed = true; afronden(); }, vertaal: (v, b) => { b.outerHTML = `<p class="vert">${esc(b.dataset.t)}</p>`; },
-  neemop: (v, b) => { const s = $('span', b); if (b.dataset.bezig) return; b.dataset.bezig = 1; Geluid.zwijg(); Geluid.neemOp(1800 + b.dataset.t.length * 60, (t, st) => { s.textContent = t || 'Zeg het na en hoor jezelf'; b.classList.toggle('op', st === 'op'); if (!st || st === 'klaar') delete b.dataset.bezig; }); },
+  neemop: (v, b) => { const s = $('span', b); if (b.dataset.bezig) return; b.dataset.bezig = 1; Geluid.zwijg(); Geluid.neemOp(1800 + b.dataset.t.length * 60, (t, st) => { s.textContent = t || 'Zeg het na en hoor jezelf'; b.classList.toggle('op', st === 'op'); if (!st || st === 'klaar') delete b.dataset.bezig; if (st === 'klaar' && b.isConnected) Geluid.zeg(b.dataset.t); }); },
   /* welkom */
   wstap: (v) => { if ($('#wnaam')) S.naam = $('#wnaam').value.trim(); W.stap = +v; welkom(); if (S.inst.muziek && !Geluid.spoor) Geluid.muziek(S.inst.spoor); scrollTo(0, 0); },
   kiesdier: (v) => { if ($('#wnaam')) S.naam = $('#wnaam').value.trim(); S.dier = v; bewaar(); dicht(); teken(); }, kiesniv: (v) => { W.niveau = +v; welkom(); }, kiesaantal: (v) => { S.perDag = +v; welkom(); }, begin: () => begin(W.niveau), beginwijk: (v) => begin(+v), niveautest,
   /* ik */
+  offline: async (v, b) => { if (b.dataset.bezig) return; b.dataset.bezig = 1; let mis = 0; for (let i = 0; i < WIJKEN.length; i++) { b.textContent = `Pakket ${i + 1} van ${WIJKEN.length}`; try { await Geluid.pakket(i); } catch { mis++; } } delete b.dataset.bezig; b.textContent = mis ? 'Nog eens proberen' : 'Alle opnames staan op dit toestel'; if (mis) meld('Niet alles is gelukt. Kijk of je internet hebt.'); },
+  deelapp: async () => { const url = new URL('./', location.href).href; if (navigator.share) { try { await navigator.share({ title: '¡Vale!', text: 'Leer Spaans zoals ze het in Spanje praten', url }); return; } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(url); meld('Link gekopieerd.'); } catch { meld(esc(url)); } },
   wissel: () => vel(`<h2>Met wie ga je op stap?</h2><div class="keuzedier">${Object.entries(DIEREN).map(([k, d]) => `<button data-a="kiesdier" data-v="${k}" aria-pressed="${S.dier === k}" style="--k:${d.kleur}">${dier(k, 'oke')}<b>${d.naam}</b><span>${d.soort}</span></button>`).join('')}</div>`),
   spul: (v) => { const s = SPULLEN[v]; if (!S.bezit.includes(v)) { if (S.pes < s.p) return meld(`Nog ${s.p - S.pes} ptas sparen`); S.pes -= s.p; S.bezit.push(v); } if (S.aan.includes(v)) S.aan = S.aan.filter((a) => a !== v); else S.aan = [...S.aan.filter((a) => SPULLEN[a].plek !== s.plek), v]; bewaar(); const y = scrollY; teken(); scrollTo(0, y); meld(S.aan.includes(v) ? 'Staat je goed.' : 'Uitgetrokken.'); },
   kopie: async () => { S.kopie = vandaag(); bewaar(); const naam = `vale-kopie-${new Date().toISOString().slice(0, 10)}.json`, f = new File([JSON.stringify(S)], naam, { type: 'application/json' }); if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } } const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = naam; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); meld('Kopie gemaakt. Bewaar het bestand goed.'); },
@@ -429,4 +444,4 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('.vel'
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !Z && S.klaar && scherm === 'vandaag' && S.dag && S.dag.t !== vandaag()) { zinVanDeDag = null; teken(); } });
 teken();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
-window.VALE = { get S() { return S; }, set S(v) { S = v; }, get Z() { return Z; }, ALLE, WIJKEN, kijkNa, beoordeel, plan, teDoen, volgende, DOE, zetDag: (d) => { NU = d; }, teken, OEF, opties, PAUZE, doelen, legDoel };
+window.VALE = { get S() { return S; }, set S(v) { S = v; }, get Z() { return Z; }, ALLE, WIJKEN, kijkNa, beoordeel, plan, teDoen, volgende, DOE, zetDag: (d) => { NU = d; }, teken, OEF, opties, PAUZE, doelen, legDoel, klank, opname };

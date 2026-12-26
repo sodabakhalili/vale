@@ -77,16 +77,29 @@ const Geluid = (() => {
   const spaans = () => stemmen.filter((v) => /^es[-_]ES/i.test(v.lang)).sort((a, b) => score(b) - score(a));
   const kanPraten = () => spaans().length > 0;
   let beurt = 0, vast;
+  /* Echte opnames (arh, Tatoeba). Eén speler, zodat telefoons hem na de eerste tik blijven toestaan. */
+  const speler = new Audio(), OPN = window.STEMMEN || {}, blobs = new Map();
+  const heeft = (t) => !!OPN[t], pak = (n) => `stem-${n}.bin`, paks = new Map();
+  const pakket = (n) => { if (!paks.has(n)) { const p = fetch(pak(n)).then((r) => { if (!r.ok) throw 0; return r.blob(); }); paks.set(n, p); p.catch(() => paks.delete(n)); } return paks.get(n); };
+  async function haal(t) { if (blobs.has(t)) return blobs.get(t); const [n, van, lang] = OPN[t], u = URL.createObjectURL((await pakket(n)).slice(van, van + lang, 'audio/mpeg')); blobs.set(t, u); if (blobs.size > 60) { const k = blobs.keys().next().value; URL.revokeObjectURL(blobs.get(k)); blobs.delete(k); } return u; }
   function zeg(tekst, o = {}) {
+    if (!heeft(tekst)) return praat(tekst, o);
+    if (synth) synth.cancel(); speler.pause(); const b = ++beurt; demp(true); let af = false;
+    const klaar = () => { if (af) return; af = true; if (b === beurt) { if (!o.houStil) demp(false); if (o.klaar) o.klaar(); } };
+    haal(tekst).then((u) => { if (b !== beurt) return; speler.src = u; speler.volume = OPN[tekst][4]; speler.preservesPitch = true; speler.playbackRate = o.traag ? 0.7 : S.inst.tempo < 0.85 ? 0.85 : S.inst.tempo > 1 ? 1.12 : 1; speler.onended = klaar; return speler.play(); })
+      .catch((e) => { if (b !== beurt) return; if (e && e.name === 'NotAllowedError') klaar(); else praat(tekst, o); });
+  }
+  const vooraf = (lijst) => [...new Set(lijst.filter(heeft).map((t) => OPN[t][0]))].reduce((p, n) => p.then(() => pakket(n)).catch(() => {}), Promise.resolve());
+  function praat(tekst, o = {}) {
     if (!synth) { if (o.klaar) o.klaar(); return; }
-    laad(); synth.cancel(); const b = ++beurt, taal = o.taal || 'es-ES';
+    laad(); synth.cancel(); speler.pause(); const b = ++beurt, taal = o.taal || 'es-ES';
     const u = new SpeechSynthesisUtterance(tekst.replace(/\*/g, '').replace(/ \+ gerundio/, '').replace(/\.{3}/g, '').replace(/—/g, ' ')); vast = u;
     u.lang = taal; const lijst = spaans(), v = taal === 'es-ES' ? lijst.find((x) => x.voiceURI === S.inst.stem) || lijst[0] : stemmen.find((x) => /^nl[-_]NL/i.test(x.lang)); if (v) u.voice = v;
     u.rate = o.traag ? 0.6 : S.inst.tempo; demp(true);
     let af = false; const klaar = () => { if (af) return; af = true; if (b === beurt) { if (!o.houStil) demp(false); if (o.klaar) o.klaar(); } }; u.onend = klaar; u.onerror = klaar; setTimeout(klaar, 2500 + tekst.length * 160);
     synth.speak(u);
   }
-  const zwijg = () => { beurt++; if (synth) synth.cancel(); demp(false); };
+  const zwijg = () => { beurt++; speler.pause(); if (synth) synth.cancel(); demp(false); };
 
   /* ---------- Jezelf opnemen (blijft op het toestel, wordt niet bewaard) ---------- */
   async function neemOp(ms, melding) {
@@ -96,5 +109,5 @@ const Geluid = (() => {
     r.onstop = () => { st.getTracks().forEach((t) => t.stop()); const url = URL.createObjectURL(new Blob(stuk, { type: r.mimeType })), a = new Audio(url); melding('Zo klonk jij', 'speel'); const eind = () => { URL.revokeObjectURL(url); demp(false); melding('', 'klaar'); }; a.onended = eind; a.onerror = eind; a.play().catch(eind); };
     r.start(); melding('Ik luister', 'op'); setTimeout(() => r.state !== 'inactive' && r.stop(), ms);
   }
-  return { muziek, demp, zet, sfx, zeg, zwijg, spaans, kanPraten, neemOp, SPOREN, wek: maak, get spoor() { return spoor; }, get ctx() { return ac; } };
+  return { muziek, demp, zet, sfx, zeg, zwijg, spaans, kanPraten, heeft, pakket, vooraf, neemOp, SPOREN, wek: maak, get spoor() { return spoor; }, get ctx() { return ac; } };
 })();

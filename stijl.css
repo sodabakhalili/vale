@@ -153,3 +153,14 @@ mark{background:none;color:var(--geel);font-weight:800}.voorb p:first-child{font
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 @media(min-width:500px){.toneel{height:350px}}
 @media(max-height:680px){.oef{gap:11px}.toneel{height:225px}.toneel .dier{width:150px;margin-left:-75px}.groot-es,.groot-nl{font-size:28px}}
+
+/* Echte stem, meerkeuze en examen */
+.hoor small{font-size:13px;color:var(--zacht);font-weight:600}.wolk .hoor small{color:#3B5F66}.uitslagvak .hoor small{color:var(--inkt)}
+.hoor.groot{flex-wrap:wrap}.voorb .hoor{margin-top:14px}
+.keuzes.meer{grid-template-columns:1fr 1fr}.keuzes.meer button{text-align:center;overflow-wrap:anywhere}.keuzes.meer [aria-pressed=true]{border-color:var(--cyaan)}.keuzes.meer [aria-pressed=true]:not(.raak):not(.mis){background:var(--cyaan);color:var(--inkt)}
+.utekst .uw{margin-top:6px;padding-top:6px;border-top:2px solid var(--inkt)}
+.blok.geel{background:var(--geel)}.blok.breed{width:100%;margin-top:10px}
+.ex [data-a=hint],.ex .vertaal,.ex .spreker .hoor,.ex .uitleg{display:none}.deelnaam{background:var(--geel)}
+.deel a{color:var(--cyaan)}
+.exuit{display:grid;gap:14px;padding:28px var(--rand) 40px}.exuit .cijfer{font-size:64px;font-weight:800;line-height:1}.exdeel{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-weight:700}.exdeel i{grid-column:1/-1;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--p),var(--vlak) var(--p))}
+.exfout{list-style:none;padding:0;margin:0}.exfout li{padding:12px 0;border-top:2px solid var(--lijn);line-height:1.35}.exfout b{display:block}.exfout span{color:var(--zacht)}
