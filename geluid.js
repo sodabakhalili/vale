@@ -7,8 +7,10 @@ const Geluid = (() => {
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return false;
     ac = new A(); uit = ac.createDynamicsCompressor(); uit.connect(ac.destination);
     muz = ac.createGain(); muz.gain.value = 0; muz.connect(uit);
-    bus = ac.createBiquadFilter(); bus.type = 'lowpass'; bus.frequency.value = 11000; bus.connect(muz);
-    const echo = ac.createDelay(1), terug = ac.createGain(); echo.delayTime.value = 0.31; terug.gain.value = 0.16; bus.connect(echo); echo.connect(terug); terug.connect(echo); terug.connect(muz);
+    bus = ac.createBiquadFilter(); bus.type = 'lowpass'; bus.frequency.value = 11000;
+    /* Telefoonspeakers laten de bas vallen: midden en hoog krijgen daarom extra kracht. */
+    const helder = ac.createBiquadFilter(); helder.type = 'highshelf'; helder.frequency.value = 450; helder.gain.value = 8; helder.connect(muz); bus.connect(helder);
+    const echo = ac.createDelay(1), terug = ac.createGain(); echo.delayTime.value = 0.31; terug.gain.value = 0.16; bus.connect(echo); echo.connect(terug); terug.connect(echo); terug.connect(helder);
     return true;
   }
   /* Gitaarsnaar (Karplus-Strong) */
@@ -59,7 +61,7 @@ const Geluid = (() => {
       tel++; volgend += stap;
     }
   }
-  const zet = () => { if (ac) muz.gain.setTargetAtTime(spoor && !stil ? 0.5 * S.inst.vol / 100 : 0, ac.currentTime, 0.12); };
+  const zet = () => { if (ac) muz.gain.setTargetAtTime(spoor && stil !== 'stil' ? (stil ? 0.09 : 0.43) * S.inst.vol / 100 : 0, ac.currentTime, 0.12); };
   function muziek(naam) { if (naam && !SPOREN[naam]) naam = S.inst.spoor = 'fiesta'; if (naam && !maak()) return; if (naam !== spoor) tel = 0; spoor = naam; clearInterval(klok); if (naam) { plan(); klok = setInterval(plan, 120); } zet(); }
   const demp = (aan) => { stil = aan; zet(); };
   document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else ac.resume(); });
@@ -86,7 +88,7 @@ const Geluid = (() => {
     if (!heeft(tekst)) return praat(tekst, o);
     if (synth) synth.cancel(); speler.pause(); const b = ++beurt; demp(true); let af = false;
     const klaar = () => { if (af) return; af = true; if (b === beurt) { if (!o.houStil) demp(false); if (o.klaar) o.klaar(); } };
-    haal(tekst).then((u) => { if (b !== beurt) return; speler.src = u; speler.volume = OPN[tekst][4]; speler.preservesPitch = true; speler.playbackRate = o.traag ? 0.7 : S.inst.tempo < 0.85 ? 0.85 : S.inst.tempo > 1 ? 1.12 : 1; speler.onended = klaar; return speler.play(); })
+    haal(tekst).then((u) => { if (b !== beurt) return; speler.src = u; speler.volume = OPN[tekst][4]; speler.preservesPitch = true; speler.playbackRate = o.traag ? 0.7 : S.inst.tempo < 0.85 ? 0.85 : S.inst.tempo > 1 ? 1.12 : 1; speler.onended = klaar; speler.onerror = klaar; setTimeout(klaar, 9000); return speler.play(); })
       .catch((e) => { if (b !== beurt) return; if (e && e.name === 'NotAllowedError') klaar(); else praat(tekst, o); });
   }
   const vooraf = (lijst) => [...new Set(lijst.filter(heeft).map((t) => OPN[t][0]))].reduce((p, n) => p.then(() => pakket(n)).catch(() => {}), Promise.resolve());
@@ -105,7 +107,7 @@ const Geluid = (() => {
   async function neemOp(ms, melding) {
     if (!navigator.mediaDevices || !window.MediaRecorder) return melding('Opnemen werkt niet in deze browser. Zeg het gewoon hardop na.');
     let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return melding('Geen toegang tot de microfoon. Zeg het gewoon hardop na.'); }
-    demp(true); const r = new MediaRecorder(st), stuk = []; r.ondataavailable = (e) => stuk.push(e.data);
+    demp('stil'); const r = new MediaRecorder(st), stuk = []; r.ondataavailable = (e) => stuk.push(e.data);
     r.onstop = () => { st.getTracks().forEach((t) => t.stop()); const url = URL.createObjectURL(new Blob(stuk, { type: r.mimeType })), a = new Audio(url); melding('Zo klonk jij', 'speel'); const eind = () => { URL.revokeObjectURL(url); demp(false); melding('', 'klaar'); }; a.onended = eind; a.onerror = eind; a.play().catch(eind); };
     r.start(); melding('Ik luister', 'op'); setTimeout(() => r.state !== 'inactive' && r.stop(), ms);
   }

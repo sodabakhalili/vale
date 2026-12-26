@@ -387,7 +387,7 @@ function woordVel(x) {
 /* ---------- Bediening ---------- */
 const DOE = {
   tab: (v) => { if (opruimen) { opruimen(); opruimen = null; } Geluid.zwijg(); ga(v); },
-  muziek: (v, b) => { S.inst.muziek = !S.inst.muziek; bewaar(); Geluid.muziek(S.inst.muziek ? S.inst.spoor : null); $$('[data-a=muziek]').forEach((k) => k.setAttribute('aria-pressed', S.inst.muziek)); },
+  muziek: (v, b) => { S.inst.muziek = !Geluid.spoor; /* kijken naar wat er klinkt: vóór de eerste tik is het nog stil */ bewaar(); Geluid.muziek(S.inst.muziek ? S.inst.spoor : null); $$('[data-a=muziek]').forEach((k) => k.setAttribute('aria-pressed', S.inst.muziek)); },
   zeg: (v, b) => { if (!Geluid.heeft(b.dataset.t) && !Geluid.kanPraten()) meld('Dit toestel heeft geen Spaanse stem uit Spanje. Het kan anders klinken.'); Geluid.zeg(b.dataset.t, { traag: !!b.dataset.traag, houStil: !!b.closest('.o-dictee,.o-hoor,.o-meer,.o-zin') }); },
   deel, extra: () => { const d = plan(), n = volgende(5, d.nieuw); if (!n.length) return meld('Je hebt alle woorden al geleerd.'); d.nieuw = n; d.klaar.nieuw = d.klaar.toets = false; bewaar(); deel('nieuw'); },
   wijk: (v) => wijkVel(+v), spring: (v) => { S.wijk = +v; const d = plan(); if (!d.klaar.nieuw) d.nieuw = volgende(d.nieuw.length || S.perDag); if (!d.klaar.scene) d.scene = kiesScene(d.t); d.opfris = opfris(); bewaar(); dicht(); teken(); meld(`Nieuwe woorden komen nu uit ${WIJKEN[S.wijk].naam}`); },
@@ -426,7 +426,7 @@ const DOE = {
 };
 const legDoel = (it) => (it.s === 'letters' ? [...norm(it.x.es).replace(/ /g, '')] : it.doel);
 function legUit(it) { const l = it.leg.map((q) => it.let[q]); if (it.s === 'letters') $$('.leg b').forEach((b, i) => { b.textContent = l[i] || ''; b.classList.toggle('aan', !!l[i]); }); else $('.leg').innerHTML = l.map((w) => `<b class="aan">${esc(w.toLowerCase())}</b>`).join(' '); }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (S.klaar && S.inst.muziek && !Geluid.spoor) Geluid.muziek(S.inst.spoor); else if (S.inst.sfx) Geluid.wek(); DOE[b.dataset.a](b.dataset.v, b); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (S.klaar && S.inst.muziek && !Geluid.spoor && b.dataset.a !== 'muziek') Geluid.muziek(S.inst.spoor); else if (S.inst.sfx || S.inst.muziek) Geluid.wek(); DOE[b.dataset.a](b.dataset.v, b); });
 document.addEventListener('submit', (e) => {
   e.preventDefault(); if (!Z || Z.vast) return; const it = Z.items[Z.i], inp = $('#inv'), r = kijkNa(inp.value, doelen(it));
   if (r.r === 'leeg') { if (Z.leegTik === Z.i) return uitkomst(false, { leeg: true }); Z.leegTik = Z.i; $('.bijna').textContent = 'Typ iets, of tik nog eens op Kijk na als je het niet weet.'; return; }

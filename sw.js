@@ -1,5 +1,5 @@
 /* Eerst het netwerk (altijd de nieuwste versie), anders de opgeslagen kopie. Na een wijziging: nummer ophogen. */
-const NAAM = 'vale-v3', STEM = 'stem-v1'; /* opnames apart, zodat ze een nieuwe versie overleven */
+const NAAM = 'vale-v4', STEM = 'stem-v1'; /* opnames apart, zodat ze een nieuwe versie overleven */
 const BESTANDEN = ['./', 'index.html', 'stijl.css', 'woorden1.js', 'woorden2.js', 'gesprekken.js', 'trucos.js', 'teken.js', 'geluid.js', 'stemmen.js', 'examen.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(NAAM).then((c) => c.addAll(BESTANDEN)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('vale-') && n !== NAAM).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
