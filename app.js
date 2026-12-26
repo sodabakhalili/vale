@@ -14,7 +14,7 @@ const zinDoel = (x) => [...x.zin.matchAll(/\*([^*]+)\*/g)].map((m) => m[1]).join
 
 /* ---------- Opslag ---------- */
 const SLEUTEL = 'vale1';
-const LEEG = { v: 1, klaar: false, naam: '', dier: 'flamingo', wijk: 0, perDag: 12, w: {}, dag: null, reeks: 0, laatste: 0, siesta: 1, pes: 0, bezit: [], aan: [], truc: {}, gesp: {}, baas: {}, hist: {}, rec: { regen: 0, paren: 0 }, kopie: 0, inst: { muziek: true, spoor: 'noche', vol: 55, sfx: true, tempo: 0.9, stem: '', luister: true } };
+const LEEG = { v: 1, klaar: false, naam: '', dier: 'flamingo', wijk: 0, perDag: 12, w: {}, dag: null, reeks: 0, laatste: 0, siesta: 1, pes: 0, bezit: [], aan: [], truc: {}, gesp: {}, baas: {}, hist: {}, rec: { regen: 0, paren: 0 }, kopie: 0, inst: { muziek: true, spoor: 'fiesta', vol: 55, sfx: true, tempo: 0.9, stem: '', luister: true } };
 let S = lees();
 function lees() { try { const o = JSON.parse(localStorage.getItem(SLEUTEL)); if (o && o.v === 1) return { ...structuredClone(LEEG), ...o, inst: { ...LEEG.inst, ...o.inst }, rec: { ...LEEG.rec, ...o.rec } }; } catch {} return structuredClone(LEEG); }
 let opslagFout = false;

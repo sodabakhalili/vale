@@ -7,8 +7,8 @@ const Geluid = (() => {
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return false;
     ac = new A(); uit = ac.createDynamicsCompressor(); uit.connect(ac.destination);
     muz = ac.createGain(); muz.gain.value = 0; muz.connect(uit);
-    bus = ac.createBiquadFilter(); bus.type = 'lowpass'; bus.frequency.value = 3200; bus.connect(muz);
-    const echo = ac.createDelay(1), terug = ac.createGain(); echo.delayTime.value = 0.31; terug.gain.value = 0.28; bus.connect(echo); echo.connect(terug); terug.connect(echo); terug.connect(muz);
+    bus = ac.createBiquadFilter(); bus.type = 'lowpass'; bus.frequency.value = 11000; bus.connect(muz);
+    const echo = ac.createDelay(1), terug = ac.createGain(); echo.delayTime.value = 0.31; terug.gain.value = 0.16; bus.connect(echo); echo.connect(terug); terug.connect(echo); terug.connect(muz);
     return true;
   }
   /* Gitaarsnaar (Karplus-Strong) */
@@ -26,28 +26,41 @@ const Geluid = (() => {
     if (!ruis) { ruis = ac.createBuffer(1, ac.sampleRate * 0.2, ac.sampleRate); const r = ruis.getChannelData(0); for (let i = 0; i < r.length; i++) r[i] = Math.random() * 2 - 1; }
     const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = ruis; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = 1.1; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d); s.connect(b); b.connect(g); g.connect(bus); s.start(t); s.stop(t + d);
   }
-  const bom = (t, v) => { const o = toon(120, t, 0.22, v); o.frequency.exponentialRampToValueAtTime(45, t + 0.16); };
-  /* 16 stappen per maat */
+  /* Zaagtand door een filter: bas, akkoordstoten en melodie. */
+  function synth1(m, t, duur, v, open, type = 'sawtooth') {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = o2.type = type; o.frequency.value = hz(m); o2.frequency.value = hz(m); o2.detune.value = 11; f.type = 'lowpass'; f.Q.value = 5; f.frequency.setValueAtTime(open, t); f.frequency.exponentialRampToValueAtTime(Math.max(120, open * 0.18), t + duur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.006); g.gain.setValueAtTime(v, t + duur * 0.5); g.gain.exponentialRampToValueAtTime(0.0008, t + duur);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(bus); [o, o2].forEach((x) => { x.start(t); x.stop(t + duur + 0.02); });
+  }
+  /* Patronen van 16 stappen. ak = akkoord per maat, bas = 1 grondtoon, 2 octaaf, 3 kwint. mel = noten uit het akkoord over 2 maten. */
+  const P = (r) => [...r.replace(/ /g, '')].map((c) => (c === '.' ? 0 : +c));
   const SPOREN = {
-    noche: { t: 'Noche: rustig', bpm: 78, ak: [[45, 60, 64, 67, 71], [41, 60, 64, 65, 69], [38, 57, 60, 65, 69], [40, 56, 59, 62, 68]], pluk: [1, 0, 0, 3, 0, 0, 2, 0, 4, 0, 0, 2, 0, 3, 0, 0], klap: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], bom: [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0], pad: 1 },
-    palmas: { t: 'Palmas: met handgeklap', bpm: 102, ak: [[45, 57, 60, 64, 69], [43, 55, 59, 62, 67], [41, 57, 60, 65, 69], [40, 56, 59, 64, 68]], pluk: [1, 2, 3, 4, 3, 2, 1, 0, 2, 3, 4, 3, 2, 3, 2, 0], klap: [0, 0, 1, 0, 0, 2, 0, 1, 0, 0, 1, 2, 0, 0, 1, 2], bom: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0] },
-    playa: { t: 'Playa: zomers', bpm: 94, ak: [[48, 64, 67, 71, 74], [45, 60, 64, 67, 72], [41, 60, 65, 69, 72], [43, 59, 62, 67, 71]], pluk: [0, 0, 2, 3, 0, 0, 4, 0, 0, 3, 2, 0, 0, 0, 3, 4], klap: [0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0], bom: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0], pad: 1 }
+    fiesta: { t: 'Fiesta: reggaetonbeat', bpm: 100, ak: [[45, 57, 60, 64, 69], [41, 57, 60, 65, 69], [48, 55, 60, 64, 67], [43, 55, 59, 62, 67]], bom: P('1... 1... 1... 1...'), klap: P('...1 ..1. ...1 ..1.'), hoed: P('1.2. 1.2. 1.2. 1.22'), bas: P('1..1 ..1. 1..1 ..2.'), stoot: P('..1. ..1. ..1. ..1.'), mel: P('4..3 ..4. 2... 3... 4..3 ..2. 1.2. 3...'), klank: 'square' },
+    neon: { t: 'Neón: dansvloer', bpm: 124, ak: [[45, 57, 60, 64, 69], [41, 57, 60, 65, 69], [48, 55, 60, 64, 67], [40, 56, 59, 64, 68]], bom: P('1... 1... 1... 1...'), klap: P('.... 1... .... 1...'), hoed: P('..1. ..1. ..1. ..12'), bas: P('..1. ..12 ..1. ..13'), stoot: P('1..1 ..1. .... 1...'), mel: P('1234 3212 1234 3432 2343 2123 4321 2343'), klank: 'sawtooth' },
+    rumba: { t: 'Rumba: gitaar en palmas', bpm: 116, ak: [[45, 57, 60, 64, 69], [43, 55, 59, 62, 67], [41, 57, 60, 65, 69], [40, 56, 59, 64, 68]], bom: P('1... ..1. 1... ..1.'), klap: P('..1. 1.2. ..1. 1.22'), hoed: P('2.2. 2.2. 2.2. 2.2.'), bas: P('1... ..3. 2... ..1.'), gitaar: P('1..1 ..1. 1.1. ..11'), mel: P('4.34 ..2. 3... 2.3. 4.32 ..1. 2.34 ....'), klank: 'snaar' }
   };
+  const klok1 = (t, v) => { const o = toon(150, t, 0.26, v); o.frequency.exponentialRampToValueAtTime(42, t + 0.11); klap(t, 0.12, 3500, 0.015); };
   function plan() {
     const s = SPOREN[spoor]; if (!s || !ac || ac.state !== 'running') return;
     if (volgend < ac.currentTime) volgend = ac.currentTime + 0.05;
     while (volgend < ac.currentTime + 0.5) {
-      const st = tel % 16, maat = Math.floor(tel / 16), a = s.ak[maat % 4], t = volgend, vol = maat % 8 >= 4;
-      if (s.pluk[st]) pluk(a[s.pluk[st]] + (vol && st > 8 ? 12 : 0), t, 0.42);
-      if (s.klap[st] && maat > 1) klap(t, s.klap[st] === 1 ? 0.5 : 0.22, s.klap[st] === 1 ? 1500 : 2300);
-      if (s.bom[st]) { bom(t, 0.5); toon(hz(a[0] - 12), t, 0.5, 0.3, 'triangle'); }
-      if (st % 2 === 0 && vol) klap(t, 0.05, 7000, 0.03);
-      if (s.pad && st === 0) a.slice(1).forEach((m) => toon(hz(m), t, 60 / s.bpm * 4, 0.05, 'triangle'));
-      tel++; volgend += 60 / s.bpm / 4 * (tel % 2 ? 1.1 : 0.9);
+      const st = tel % 16, maat = Math.floor(tel / 16), a = s.ak[maat % 4], t = volgend, stap = 15 / s.bpm;
+      /* Opbouw over 24 maten: inkomen, vol, rust, uitpakken. De melodie wisselt mee. */
+      const d = maat % 24, vol = (d >= 4 && d < 14) || d >= 16, rust = d === 14 || d === 15, piek = d >= 16;
+      if (s.bom[st] && !rust) klok1(t, 0.85);
+      if (s.klap[st]) klap(t, s.klap[st] === 1 ? 0.6 : 0.3, s.klap[st] === 1 ? 1700 : 2500, 0.1);
+      if (s.hoed[st] && (vol || d >= 2)) klap(t, s.hoed[st] === 1 ? 0.2 : 0.1, 8500, s.hoed[st] === 1 ? 0.06 : 0.03);
+      if (s.bas[st] && !rust) synth1(a[0] - 12 + [0, 0, 12, 7][s.bas[st]], t, stap * 1.7, 0.2, 750);
+      if (s.stoot && s.stoot[st]) a.slice(1, 4).forEach((m) => synth1(m + 12, t, stap * 1.2, 0.035, piek ? 5200 : 2600));
+      if (s.gitaar && s.gitaar[st]) a.slice(1).forEach((m, i) => pluk(m, t + i * 0.009, 0.3));
+      const n = s.mel[(maat % 2) * 16 + st]; if (n && (vol || rust)) { const m = a[n] + 12; if (s.klank === 'snaar') pluk(m, t, 0.6); else synth1(m + (piek && st % 8 > 3 ? 12 : 0), t, stap * 1.4, 0.055, 4200, s.klank); }
+      if (d === 15 && st >= 8) klap(t, 0.12 + (st - 8) * 0.05, 2200, 0.07); /* roffel naar de piek */
+      tel++; volgend += stap;
     }
   }
-  const zet = () => { if (ac) muz.gain.setTargetAtTime(spoor && !stil ? 0.42 * S.inst.vol / 100 : 0, ac.currentTime, 0.12); };
-  function muziek(naam) { if (naam && !maak()) return; spoor = naam; clearInterval(klok); if (naam) { plan(); klok = setInterval(plan, 120); } zet(); }
+  const zet = () => { if (ac) muz.gain.setTargetAtTime(spoor && !stil ? 0.5 * S.inst.vol / 100 : 0, ac.currentTime, 0.12); };
+  function muziek(naam) { if (naam && !SPOREN[naam]) naam = S.inst.spoor = 'fiesta'; if (naam && !maak()) return; if (naam !== spoor) tel = 0; spoor = naam; clearInterval(klok); if (naam) { plan(); klok = setInterval(plan, 120); } zet(); }
   const demp = (aan) => { stil = aan; zet(); };
   document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else ac.resume(); });
 
